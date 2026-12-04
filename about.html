@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="铃仙-live-妖梦：关于">
+<title>铃仙-live-妖梦 – 关于</title>
+<link rel="icon" type="image/webp" href="assets/img/rabbit-icon.webp">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+(function () {
+    try {
+        var saved = localStorage.getItem("rabbit-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle("dark", theme === "dark");
+    } catch (error) { /* ignore */ }
+})();
+</script>
+</head>
+<body class="site-body">
+<a class="skip-link" href="#content">跳到正文</a>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html">
+<img class="brand-mark" src="assets/img/rabbit-icon.webp" alt="">
+<span class="brand-copy">
+<span class="brand-name">铃仙-live-妖梦</span>
+<span class="brand-sub">TSUKI USAGI NOTES</span>
+</span>
+</a>
+<div class="sidebar-scroll">
+<p class="sidebar-kicker">章节导航</p>
+<nav class="tree" aria-label="章节导航">
+<details class="tree-group" open><summary class="tree-root">站点</summary><ul class="tree-list"><li><a class="tree-link" href="index.html">首页</a></li><li><a class="tree-link" href="c-tutorial.html">C 语言教程</a></li><li><a class="tree-link" href="music.html">音乐</a></li><li><a class="tree-link is-current" href="about.html">关于</a></li><li><a class="tree-link" href="music-principle.html">音乐播放器原理</a></li></ul></details>
+</nav>
+</div>
+<p class="sidebar-foot">铃仙-live-妖梦 – 关于</p>
+</aside>
+<div class="workarea">
+<header class="topbar">
+<button class="drawer-toggle js-drawer-toggle" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+<p class="topbar-title">关于</p>
+<nav class="topnav" aria-label="主导航"><a class="nav" href="index.html">首页</a><a class="nav" href="c-tutorial.html">C 语言教程</a><a class="nav" href="music.html">音乐</a><a class="nav is-active" href="about.html" aria-current="page">关于</a></nav>
+<button class="theme-toggle js-theme-toggle" type="button" aria-label="切换主题">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.2 14.2A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z"/></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+</button>
+</header>
+<main class="content" id="content">
+<article class="card">
+<div class="doc">
+<h1 class="page-heading">关于</h1>
+<p>关于就是没有关于，咋地还想要我教你如何在网站获取音乐列表吗？</p>
+<div class="page-foot"><span class="foot-page">页面 5 · 关于</span><br>© 2026 铃仙-live-妖梦</div>
+</div>
+</article>
+</main>
+</div>
+</div>
+<div class="backdrop js-backdrop"></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

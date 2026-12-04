@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="铃仙-live-妖梦：音乐播放器原理">
+<title>铃仙-live-妖梦 – 音乐播放器原理</title>
+<link rel="icon" type="image/webp" href="assets/img/rabbit-icon.webp">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+(function () {
+    try {
+        var saved = localStorage.getItem("rabbit-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle("dark", theme === "dark");
+    } catch (error) { /* ignore */ }
+})();
+</script>
+</head>
+<body class="site-body">
+<a class="skip-link" href="#content">跳到正文</a>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html">
+<img class="brand-mark" src="assets/img/rabbit-icon.webp" alt="">
+<span class="brand-copy">
+<span class="brand-name">铃仙-live-妖梦</span>
+<span class="brand-sub">TSUKI USAGI NOTES</span>
+</span>
+</a>
+<div class="sidebar-scroll">
+<p class="sidebar-kicker">章节导航</p>
+<nav class="tree" aria-label="章节导航">
+<details class="tree-group" open><summary class="tree-root">本页目录</summary><ul class="tree-list"><li><a class="tree-link" href="#s01"><span class="tree-no">01</span><span class="tree-label">歌是从哪来的</span></a></li><li><a class="tree-link" href="#s02"><span class="tree-no">02</span><span class="tree-label">歌是怎么响的</span></a></li><li><a class="tree-link" href="#s03"><span class="tree-no">03</span><span class="tree-label">列表是怎么变成页面的</span></a></li><li><a class="tree-link" href="#s04"><span class="tree-no">04</span><span class="tree-label">进度条是怎么跟着走的</span></a></li><li><a class="tree-link" href="#s05"><span class="tree-no">05</span><span class="tree-label">上一首下一首随机循环</span></a></li><li><a class="tree-link" href="#s06"><span class="tree-no">06</span><span class="tree-label">加载失败为什么要写那么多代码</span></a></li><li><a class="tree-link" href="#s07"><span class="tree-no">07</span><span class="tree-label">为什么不用后端</span></a></li></ul></details><details class="tree-group" open><summary class="tree-root">站点</summary><ul class="tree-list"><li><a class="tree-link" href="index.html">首页</a></li><li><a class="tree-link" href="c-tutorial.html">C 语言教程</a></li><li><a class="tree-link" href="music.html">音乐</a></li><li><a class="tree-link" href="about.html">关于</a></li><li><a class="tree-link is-current" href="music-principle.html">音乐播放器原理</a></li></ul></details>
+</nav>
+</div>
+<p class="sidebar-foot">铃仙-live-妖梦 – 音乐播放器原理</p>
+</aside>
+<div class="workarea">
+<header class="topbar">
+<button class="drawer-toggle js-drawer-toggle" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+<p class="topbar-title">音乐播放器原理</p>
+<nav class="topnav" aria-label="主导航"><a class="nav" href="index.html">首页</a><a class="nav" href="c-tutorial.html">C 语言教程</a><a class="nav" href="music.html">音乐</a><a class="nav" href="about.html">关于</a></nav>
+<button class="theme-toggle js-theme-toggle" type="button" aria-label="切换主题">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.2 14.2A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z"/></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+</button>
+</header>
+<main class="content" id="content">
+<article class="card">
+<div class="doc">
+<h1 class="page-heading">音乐播放器原理</h1>
+<p>这一页讲这个播放器是怎么拼起来的。不讲怎么写前端，讲它为什么能响。</p>
+<section class="chapter" id="s01">
+<h2 class="chapter-title"><span class="chapter-no">01</span>歌是从哪来的</h2>
+<p>站里没有存歌，一首 mp3 都没有，全是从网易云那边拿的。<br>拿的方法是走一个叫 Meting 的第三方接口，它把网易云的歌单翻译成一段 JSON。</p>
+<p>我们只要知道歌单的 id，就能问它要歌单的名字和里面的歌。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>const METING_API = 'https://api.injahow.cn/meting/?server=netease&amp;type=playlist&amp;id=';</code></pre></div>
+<p>type=playlist 是拿歌，type=detail 是拿歌单详情，名字和封面在详情里，两个分开请求。<br>歌单 id 写在 auto-playlists.json 里，页面打开先读这个文件，读不到就用里头兜底的那一个。</p>
+</section>
+<section class="chapter" id="s02">
+<h2 class="chapter-title"><span class="chapter-no">02</span>歌是怎么响的</h2>
+<p>真正负责响的是浏览器自带的一个 audio 标签，它不需要任何库，也不需要插件。<br>每一首歌有一个地址，把地址塞进 audio 的 src，再调用 play()，它就开始放。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>audioPlayer.src = song.url;
+audioPlayer.play();</code></pre></div>
+<p>地址是网易云的外链格式，结尾带歌曲 id，打开会跳转到真正的 mp3 文件。<br>这个外链只给 128kbps，想听高音质得登录，所以这里没有做，也不打算做。<br>暂停就是 pause()，切歌就是换 src 再 play()，从头开始是 currentTime = 0。</p>
+</section>
+<section class="chapter" id="s03">
+<h2 class="chapter-title"><span class="chapter-no">03</span>列表是怎么变成页面的</h2>
+<p>接口给的是一串 JSON，每一首里面有 id、name、artist、pic 这些字段。<br>代码里把它整理成一个对象：标题、歌手、专辑、时长、封面、播放地址，再存进歌单对象里。</p>
+<p>页面上的列表就是拿这个数组循环出来的，每一项绑定一个点击事件，点谁就把下标传进去。<br>所以播放这件事本质上只是记住两个数：现在在哪个歌单，现在第几首。</p>
+</section>
+<section class="chapter" id="s04">
+<h2 class="chapter-title"><span class="chapter-no">04</span>进度条是怎么跟着走的</h2>
+<p>audio 有一个 timeupdate 事件，播放的时候它一秒会触发好几次。<br>每次把当前播放时间除以总时长再乘一百，就是进度条该在的位置。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>audioPlayer.addEventListener('timeupdate', updateProgress);
+
+function updateProgress() {
+    if (isNaN(audioPlayer.duration)) return;
+    var progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+    progressBar.value = progress;
+}</code></pre></div>
+<p>反过来，拖动进度条是拿百分比乘总时长，写回 currentTime，声音就跳过去了。<br>音量更简单，audio 的 volume 是 0 到 1，界面上是 0 到 100，除一下就行。</p>
+</section>
+<section class="chapter" id="s05">
+<h2 class="chapter-title"><span class="chapter-no">05</span>上一首下一首随机循环</h2>
+<p>顺序播放就是下标加一，到了最后一首回到 0；上一首反过来，第一首再往前就到最后一首。<br>随机播放是随机一个下标，但是要和当前这个不一样，不然点下一首可能看起来没反应。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>do {
+    newIndex = Math.floor(Math.random() * playlist.songs.length);
+} while (newIndex === currentSongIndex &amp;&amp; playlist.songs.length &gt; 1);</code></pre></div>
+<p>单曲循环是另一回事，它不换歌，是在播放结束的时候把时间归零再放一遍。<br>所以循环和随机不是一回事，一个是顺序，一个是重复，别混在一起写。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>function handleAudioEnd() {
+    if (isRepeat) {
+        audioPlayer.currentTime = 0;
+        audioPlayer.play();
+    } else {
+        playNextSong();
+    }
+}</code></pre></div>
+</section>
+<section class="chapter" id="s06">
+<h2 class="chapter-title"><span class="chapter-no">06</span>加载失败为什么要写那么多代码</h2>
+<p>第三方接口随时会挂，所以每个请求都加了 15 秒超时，一个歌单失败会重试两次。<br>全部失败的时候不白屏，而是把错误原样写出来，给一个重试按钮，再给一个手动填歌单的入口。</p>
+<p>封面地址是二手的，可能跳转好几次才到真正的图，所以拿封面的时候要跟着跳转走，拿到最后的地址再显示。<br>这些代码看着啰嗦，但正是它们让这个页面大部分时候还能用。</p>
+</section>
+<section class="chapter" id="s07">
+<h2 class="chapter-title"><span class="chapter-no">07</span>为什么不用后端</h2>
+<p>整个站是静态的，放在哪都能跑，不需要服务器，也不需要数据库，更不用续费。<br>代价是所有请求都在浏览器里发，接口哪天不让跨域了，这边就一起完蛋。<br>所以这个播放器属于能用，但不能指望它一直能用，这一点得提前说清楚。</p>
+</section>
+<div class="page-foot"><span class="foot-page">页面 4 · 音乐播放器原理</span><br>© 2026 铃仙-live-妖梦</div>
+</div>
+</article>
+</main>
+</div>
+</div>
+<div class="backdrop js-backdrop"></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

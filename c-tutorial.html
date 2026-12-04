@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="铃仙-live-妖梦：C语言教程">
+<title>铃仙-live-妖梦 – C语言教程</title>
+<link rel="icon" type="image/webp" href="assets/img/rabbit-icon.webp">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+(function () {
+    try {
+        var saved = localStorage.getItem("rabbit-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle("dark", theme === "dark");
+    } catch (error) { /* ignore */ }
+})();
+</script>
+</head>
+<body class="site-body">
+<a class="skip-link" href="#content">跳到正文</a>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html">
+<img class="brand-mark" src="assets/img/rabbit-icon.webp" alt="">
+<span class="brand-copy">
+<span class="brand-name">铃仙-live-妖梦</span>
+<span class="brand-sub">TSUKI USAGI NOTES</span>
+</span>
+</a>
+<div class="sidebar-scroll">
+<p class="sidebar-kicker">章节导航</p>
+<nav class="tree" aria-label="章节导航">
+<details class="tree-group" open><summary class="tree-root">本页目录</summary><ul class="tree-list"><li><a class="tree-link" href="#s01"><span class="tree-no">01</span><span class="tree-label">初始C语言</span></a></li><li><a class="tree-link" href="#s02"><span class="tree-no">02</span><span class="tree-label">安装Visual studio 或者 Visual studio code</span></a></li><li><a class="tree-link" href="#s03"><span class="tree-no">03</span><span class="tree-label">第一个程序</span></a></li><li><a class="tree-link" href="#s04"><span class="tree-no">04</span><span class="tree-label">编译和运行</span></a></li><li><a class="tree-link" href="#s05"><span class="tree-no">05</span><span class="tree-label">Main函数</span></a></li><li><a class="tree-link" href="#s06"><span class="tree-no">06</span><span class="tree-label">输出语句</span></a></li><li><a class="tree-link" href="#s07"><span class="tree-no">07</span><span class="tree-label">定义变量</span></a><details class="tree-sub"><summary>7 个小节</summary><ul><li><a href="#s07-1">什么是变量？</a></li><li><a href="#s07-2">什么是数据类型？</a></li><li><a href="#s07-3">内存和数据类型之间的关系</a></li><li><a href="#s07-4">变量的数据类型</a></li><li><a href="#s07-5">关于 long 的一个坑</a></li><li><a href="#s07-6">变量的声明和赋值</a></li><li><a href="#s07-7">变量名字的规矩</a></li></ul></details></li><li><a class="tree-link" href="#s08"><span class="tree-no">08</span><span class="tree-label">输入语句</span></a><details class="tree-sub"><summary>1 个小节</summary><ul><li><a href="#s08-1">读字符串的两个办法</a></li></ul></details></li><li><a class="tree-link" href="#s09"><span class="tree-no">09</span><span class="tree-label">运算符</span></a><details class="tree-sub"><summary>5 个小节</summary><ul><li><a href="#s09-1">算术运算符和整数除法</a></li><li><a href="#s09-2">自增自减</a></li><li><a href="#s09-3">比较和逻辑</a></li><li><a href="#s09-4">位运算</a></li><li><a href="#s09-5">优先级</a></li></ul></details></li><li><a class="tree-link" href="#s10"><span class="tree-no">10</span><span class="tree-label">流程控制</span></a><details class="tree-sub"><summary>4 个小节</summary><ul><li><a href="#s10-1">if 和 else if 和 else</a></li><li><a href="#s10-2">switch</a></li><li><a href="#s10-3">条件运算符</a></li><li><a href="#s10-4">四个常见坑</a></li></ul></details></li><li><a class="tree-link" href="#s11"><span class="tree-no">11</span><span class="tree-label">循环</span></a><details class="tree-sub"><summary>4 个小节</summary><ul><li><a href="#s11-1">while 和 for</a></li><li><a href="#s11-2">do while</a></li><li><a href="#s11-3">break 和 continue</a></li><li><a href="#s11-4">嵌套循环</a></li></ul></details></li><li><a class="tree-link" href="#s12"><span class="tree-no">12</span><span class="tree-label">数组</span></a><details class="tree-sub"><summary>5 个小节</summary><ul><li><a href="#s12-1">定义和访问</a></li><li><a href="#s12-2">遍历</a></li><li><a href="#s12-3">二维数组</a></li><li><a href="#s12-4">越界</a></li><li><a href="#s12-5">经典例子：冒泡排序</a></li></ul></details></li><li><a class="tree-link" href="#s13"><span class="tree-no">13</span><span class="tree-label">字符串</span></a><details class="tree-sub"><summary>3 个小节</summary><ul><li><a href="#s13-1">字符数组和结尾的 \0</a></li><li><a href="#s13-2">常用字符串函数</a></li><li><a href="#s13-3">完整例子：判断回文</a></li></ul></details></li><li><a class="tree-link" href="#s14"><span class="tree-no">14</span><span class="tree-label">函数</span></a><details class="tree-sub"><summary>5 个小节</summary><ul><li><a href="#s14-1">定义、声明和调用</a></li><li><a href="#s14-2">返回值和参数</a></li><li><a href="#s14-3">参数是按值传递的</a></li><li><a href="#s14-4">局部变量和全局变量</a></li><li><a href="#s14-5">递归</a></li></ul></details></li><li><a class="tree-link" href="#s15"><span class="tree-no">15</span><span class="tree-label">指针</span></a><details class="tree-sub"><summary>4 个小节</summary><ul><li><a href="#s15-1">取地址和解引用</a></li><li><a href="#s15-2">指针作为参数</a></li><li><a href="#s15-3">指针和数组</a></li><li><a href="#s15-4">空指针和野指针</a></li></ul></details></li><li><a class="tree-link" href="#s16"><span class="tree-no">16</span><span class="tree-label">结构体</span></a><details class="tree-sub"><summary>4 个小节</summary><ul><li><a href="#s16-1">定义和使用</a></li><li><a href="#s16-2">结构体数组</a></li><li><a href="#s16-3">枚举和联合</a></li><li><a href="#s16-4">结构体的大小不等于成员之和</a></li></ul></details></li><li><a class="tree-link" href="#s17"><span class="tree-no">17</span><span class="tree-label">动态内存</span></a><details class="tree-sub"><summary>4 个小节</summary><ul><li><a href="#s17-1">程序的内存分区</a></li><li><a href="#s17-2">malloc 和 free</a></li><li><a href="#s17-3">realloc</a></li><li><a href="#s17-4">四种必须避免的错误</a></li></ul></details></li><li><a class="tree-link" href="#s18"><span class="tree-no">18</span><span class="tree-label">文件</span></a><details class="tree-sub"><summary>1 个小节</summary><ul><li><a href="#s18-1">打开、读写、关闭</a></li></ul></details></li><li><a class="tree-link" href="#s19"><span class="tree-no">19</span><span class="tree-label">预处理</span></a></li><li><a class="tree-link" href="#s20"><span class="tree-no">20</span><span class="tree-label">综合项目：月兔清单</span></a><details class="tree-sub"><summary>5 个小节</summary><ul><li><a href="#s20-1">要做什么</a></li><li><a href="#s20-2">完整代码</a></li><li><a href="#s20-3">编译和运行</a></li><li><a href="#s20-4">几个实现细节</a></li><li><a href="#s20-5">可以自己加的东西</a></li></ul></details></li><li><a class="tree-link" href="#s21"><span class="tree-no">21</span><span class="tree-label">最后</span></a></li></ul></details><details class="tree-group" open><summary class="tree-root">站点</summary><ul class="tree-list"><li><a class="tree-link" href="index.html">首页</a></li><li><a class="tree-link is-current" href="c-tutorial.html">C 语言教程</a></li><li><a class="tree-link" href="music.html">音乐</a></li><li><a class="tree-link" href="about.html">关于</a></li><li><a class="tree-link" href="music-principle.html">音乐播放器原理</a></li></ul></details>
+</nav>
+</div>
+<p class="sidebar-foot">铃仙-live-妖梦 – C语言教程</p>
+</aside>
+<div class="workarea">
+<header class="topbar">
+<button class="drawer-toggle js-drawer-toggle" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+<p class="topbar-title">C语言教程</p>
+<nav class="topnav" aria-label="主导航"><a class="nav" href="index.html">首页</a><a class="nav is-active" href="c-tutorial.html" aria-current="page">C 语言教程</a><a class="nav" href="music.html">音乐</a><a class="nav" href="about.html">关于</a></nav>
+<button class="theme-toggle js-theme-toggle" type="button" aria-label="切换主题">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.2 14.2A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z"/></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+</button>
+</header>
+<main class="content" id="content">
+<article class="card">
+<div class="doc">
+<h1 class="page-heading">C语言教程</h1>
+<section class="chapter" id="s01">
+<h2 class="chapter-title"><span class="chapter-no">01</span>初始C语言</h2>
+<p>C语言是一门高级计算机语言<br>拥有十分快的运行速度，但并不安全且开发难度大</p>
+</section>
+<section class="chapter" id="s02">
+<h2 class="chapter-title"><span class="chapter-no">02</span>安装Visual studio 或者 Visual studio code</h2>
+<p>这两个软件都是免费的，如果遇到收费则是诈骗</p>
+<p>Visual studio 下载链接 ：<a class="link-btn" href="https://visualstudio.microsoft.com" target="_blank" rel="noopener noreferrer">visualstudio.microsoft.com</a></p>
+<p>Visual studio code 下载链接 ：<a class="link-btn" href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">code.visualstudio.com</a></p>
+</section>
+<section class="chapter" id="s03">
+<h2 class="chapter-title"><span class="chapter-no">03</span>第一个程序</h2>
+<p>总而言之，不需要操心多么复杂的事情先将代码复制进入main.c文件</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include&lt;stdio.h&gt;
+void main(){
+    printf("Hello World");
+}</code></pre></div>
+<p>这个程序会输出一个Hello World</p>
+</section>
+<section class="chapter" id="s04">
+<h2 class="chapter-title"><span class="chapter-no">04</span>编译和运行</h2>
+<p>代码写完了只是文本，变不成能双击的程序，中间还要过一道编译器。<br>编译器干的事情就两件：检查你写的东西合不合语法，再把合语法的翻译成机器能执行的指令。</p>
+<p>在 Visual studio 里按 F5 是带调试运行，Ctrl + F5 是不调试直接运行。新手先按 Ctrl + F5，因为它跑完不会把窗口立刻关掉，不然你连输出都没看清就没了。</p>
+<p>Visual studio code 本身不带编译器，它只是个编辑器，要另外装 MinGW 或者 MSYS2 拿到 gcc。装完在终端里这样编译：</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>gcc main.c -o main
+main.exe</code></pre></div>
+<p>编译报错就从第一条开始看，后面的错误经常是被第一条连带出来的，改完第一条再编一次，很多错自己就消失了。<br>报错信息里带行号，双击能直接跳到那一行，比一行行找快得多。</p>
+<div class="note-box"><p class="note-title">注意</p><ol><li>中文的逗号、分号、括号和英文的长得几乎一样，编译器只认英文的</li><li>编译通过只代表语法没问题，不代表逻辑对，程序能跑和跑得对是两件事</li><li>文件名不要用中文和空格，某些工具链会在这上面出莫名其妙的问题</li></ol></div>
+</section>
+<section class="chapter" id="s05">
+<h2 class="chapter-title"><span class="chapter-no">05</span>Main函数</h2>
+<p>现在正式开始C语言教程</p>
+<p>C语言是从Main函数开始的，所有的代码和函数都需要Main函数作为点火器才能运行否则将不能自己运行</p>
+<p>C程序的运行层级<br>Main -&gt; 其他函数 -&gt; 结束</p>
+<div class="note-box"><p class="note-title">注意</p><ol><li>一个程序只能有一个main函数</li><li>Main函数里可以带参数</li></ol></div>
+<p>顺便说一句，上面那个 void main 是早年教材的写法，现在的标准写法是 int main(void)，结尾加一句 return 0。<br>照着抄没问题，但换到比较新的编译器上会给你一堆警告，所以从今天起就写 int main(void)。</p>
+</section>
+<section class="chapter" id="s06">
+<h2 class="chapter-title"><span class="chapter-no">06</span>输出语句</h2>
+<p>C语言的输出语句为 printf 它的作用是输出一句话仅此而已，</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>printf("Hello World");</code></pre></div>
+<p>就像这样双引号内的所有内容都会被输出</p>
+</section>
+<section class="chapter" id="s07">
+<h2 class="chapter-title"><span class="chapter-no">07</span>定义变量</h2>
+<h3 class="sub-title" id="s07-1">什么是变量？</h3>
+<p>变量是C语言用于存储某个特定事物的抽象名字，它将一个存储空间叫做变量</p>
+<p>而这个变量可以用于存储特定的内容</p>
+<h3 class="sub-title" id="s07-2">什么是数据类型？</h3>
+<p>数据类型是C语言抽象出来指定变量该存放什么内容的标记，它本身遵守一套规则用于指定变量的容量和内容，而这个规则叫数据类型</p>
+<h3 class="sub-title" id="s07-3">内存和数据类型之间的关系</h3>
+<p>内存是计算机用于存放运行中的程序本身和其产生数据的一个硬件。</p>
+<p>就像一个1GB的内存条一样它拥有1GB的存储空间也就是1,073,741,824字节</p>
+<p>而C语言在 64位程序的情况下将 4字节抽象为数据类型 Int</p>
+<h3 class="sub-title" id="s07-4">变量的数据类型</h3>
+<p>整数</p>
+<div class="table-wrap"><table class="kv-table"><thead><tr><th>数据类型</th><th>占用大小</th><th>取值范围</th></tr></thead><tbody><tr><td>char</td><td>1字节</td><td>-128 - 127</td></tr><tr><td>short</td><td>2字节</td><td>-32768 - 32767</td></tr><tr><td>Int</td><td>4字节</td><td>-2147483648 - 2147483647</td></tr><tr><td>Long</td><td>4字节</td><td>与 Int 相同（Windows）</td></tr><tr><td>Long long</td><td>8字节</td><td>-9223372036854775808 - 9223372036854775807</td></tr></tbody></table></div>
+<p><br>浮点数</p>
+<div class="table-wrap"><table class="kv-table"><thead><tr><th>数据类型</th><th>占用大小</th><th>取值范围</th></tr></thead><tbody><tr><td>Float</td><td>4字节</td><td>小数点后7位</td></tr><tr><td>Double</td><td>8字节</td><td>小数点后14位</td></tr></tbody></table></div>
+<p><br>除逻辑类型外以上类型都可以加unsigned进行无符号处理</p>
+<p>顾名思义也就是砍掉负数只存储正数</p>
+<p><br><br>逻辑类型</p>
+<div class="table-wrap"><table class="kv-table"><thead><tr><th>数据类型</th><th>占用大小</th><th>取值范围</th></tr></thead><tbody><tr><td>Bool </td><td>1字节</td><td>0 和 1</td></tr></tbody></table></div>
+<h3 class="sub-title" id="s07-5">关于 long 的一个坑</h3>
+<p>上面表里 Long 写的是 4 字节，这是 Windows 上的情况。<br>同样一份代码拿到 Linux 64 位系统上编译，long 就变成 8 字节了，和 long long 一样大。<br>所以代码如果要跨平台，别在 long 上赌大小，要么用 long long，要么用 stdint.h 里的 int32_t、int64_t 这种把位数写死在名字里的类型。</p>
+<p>还有 char 那一行，范围 -128 到 127 是有符号的情况。<br>加上 unsigned 之后就是 0 到 255，这就是前面说的砍掉负数，把省出来的那一半拿去表示更大的正数。<br>所以一个 unsigned char 装得下 200，signed char 装不下，200 会被解释成 -56。</p>
+<h3 class="sub-title" id="s07-6">变量的声明和赋值</h3>
+<p>声明一个变量只要两样东西：数据类型和名字。写法是 类型 名字; 比如 int age;<br>这一步只是向编译器要了一块地方，里面原先是什么完全不确定，所以别急着拿去算。</p>
+<p>赋值是往这块地方放东西，用等号。age = 18;<br>等号在这里不是数学上的相等，它的意思是把右边塞进左边，这一点习惯一下就好了。</p>
+<p>声明和赋值写在一起叫初始化，int age = 18; 推荐一开始就这么写，省得哪天忘了赋值拿了个随机数去参与运算。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int age;          /* 只声明，里面的值是随机的 */
+    age = 18;         /* 再赋值 */
+
+    int score = 100;  /* 声明的时候直接初始化 */
+
+    printf("%d\n", age);
+    printf("%d\n", score);
+    return 0;
+}</code></pre></div>
+<p>运行的结果就是 18 和 100，中间那个 %d 是占位符，它的意思是这里要塞一个整数，后面的变量负责把值补上去。<br>双引号里写几个 %d 就要在后面跟几个变量，顺序也要对上，写错了输出就会串味。</p>
+<h3 class="sub-title" id="s07-7">变量名字的规矩</h3>
+<p>名字只能用字母、数字、下划线，而且不能拿数字开头。<br>不能和 C 语言自己的关键字重名，比如 int、return、if、for，这些词编译器已经占用了。</p>
+<p>C 语言区分大小写，Age 和 age 是两个不同的变量，不是同一个。<br>名字最好能看出装的是什么，a、b、c 这种过一周自己都想不起来当初装的是什么。</p>
+<div class="note-box"><p class="note-title">注意</p><ol><li>变量必须先声明再使用，C 语言不会在你第一次用到的时候自动帮你建一个</li><li>局部变量不初始化就是垃圾值，不是 0，很多人以为它是 0 然后排查半天</li><li>名字不要用中文，有些编译器能过，换一个就过不了，属于给自己挖坑</li></ol></div>
+</section>
+<section class="chapter" id="s08">
+<h2 class="chapter-title"><span class="chapter-no">08</span>输入语句</h2>
+<p>输出用 printf，输入就用 scanf，这两个是一对，都是标准库里的。<br>scanf 的写法和 printf 差不多，唯一的区别是后面要写变量的地址，也就是在名字前面加一个 &amp;。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int age = 0;
+
+    printf("你多大了：");
+    scanf("%d", &amp;age);
+    printf("原来你 %d 岁\n", age);
+    return 0;
+}</code></pre></div>
+<p>&amp; 的意思是取地址，它把 age 所在的那块内存的位置告诉 scanf，scanf 才知道读到的数字该往哪放。<br>不加 &amp; 的话，scanf 会把 age 里那个随机值当成地址去写，程序多半当场就崩了。</p>
+<p>格式符号要和变量类型对上：int 用 %d，float 用 %f，double 用 %lf，char 用 %c，字符串数组用 %s。<br>一个 %d 配一个 int，配错了读出来的东西就是乱的，而且编译器不一定会提醒你。</p>
+<h3 class="sub-title" id="s08-1">读字符串的两个办法</h3>
+<p>读一个单词用 %s，写法是 scanf("%s", name)。<br>注意这里不用加 &amp;，因为数组名本身就代表地址，再加一个 &amp; 反而是错的。</p>
+<p>%s 的毛病是遇到空格就停，你输入 兔子 站，它只读到 兔子，后面那个 站 还留在输入里等着祸害下一次读取。<br>想读一整行连空格一起，就用 fgets。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    char name[32];
+
+    fgets(name, sizeof(name), stdin);
+    printf("你好，%s", name);
+    return 0;
+}</code></pre></div>
+<p>fgets 有三个参数：放哪、最多放多少、从哪读。sizeof(name) 这种写法比自己数 32 好，改了数组长度也不用来回改。<br>它有个副作用，会把回车也读进去，所以打印的时候后面不用再加 \n，它自己已经带了。<br>如果不想要那个回车，可以用 name[strcspn(name, "\n")] = '\0'; 把它剪掉。</p>
+<div class="note-box"><p class="note-title">注意</p><ol><li>scanf 里忘了 &amp; 是新手第一名错误，而且有的编译器不报错，跑起来才崩</li><li>%d 读到字母会直接失败，那个字母还会赖在输入里，下一次读到的还是它</li><li>scanf 和 fgets 混着用的时候，上一句留下的回车会被 fgets 当成一整行读走</li></ol></div>
+</section>
+<section class="chapter" id="s09">
+<h2 class="chapter-title"><span class="chapter-no">09</span>运算符</h2>
+<h3 class="sub-title" id="s09-1">算术运算符和整数除法</h3>
+<p>加减乘除取余分别是 + - * / %，和数学课差不多，只有两个地方和你想的不一样。</p>
+<p>两个整数相除，结果还是整数，小数部分直接砍掉，不是四舍五入。7 / 2 得到 3，不是 3.5。<br>想要小数结果，两边至少有一个得是浮点数，写成 7.0 / 2 就是 3.5 了。</p>
+<p>取余 % 只能用在整数上，得到的是除完剩下的那点，7 % 2 是 1。<br>它最常见的用途是判断整除和取某一位，比如 n % 2 == 0 就是偶数。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a = 7;
+    int b = 2;
+
+    printf("%d\n", a + b);
+    printf("%d\n", a - b);
+    printf("%d\n", a * b);
+    printf("%d\n", a / b);       /* 3，不是 3.5 */
+    printf("%d\n", a % b);       /* 1 */
+    printf("%f\n", 7.0 / b);     /* 3.5 */
+    return 0;
+}</code></pre></div>
+<h3 class="sub-title" id="s09-2">自增自减</h3>
+<p>i++ 等于 i = i + 1，i-- 等于 i = i - 1，写起来短一点。<br>++ 写在前面和后面，单独成一句的时候没有区别，放进别的表达式里才不一样。</p>
+<p>i++ 是先用再加，++i 是先加再用，这个区别在初学阶段很容易看走眼。<br>所以建议把自增单独写一行，别和别的运算挤在一起，省得给自己出阅读理解题。</p>
+<h3 class="sub-title" id="s09-3">比较和逻辑</h3>
+<p>比较运算符有 &gt; &lt; &gt;= &lt;= == !=，算出来的结果只有两种：真或者假。<br>C 语言里没有专门的布尔关键字，真就是 1，假就是 0，所以 int 也能拿来装真假。</p>
+<p>相等是两个等号 ==，一个等号是赋值。if (a = 5) 这种写法编译能过，但是条件永远为真，这是 C 语言里最贵的一个错误。<br>老练一点的写法是把常量写在左边，if (5 == a)，写少一个等号编译器直接报错，跑都跑不起来。</p>
+<p>逻辑与是 &amp;&amp;，逻辑或是 ||，逻辑非是 !。<br>&amp;&amp; 和 || 有短路：左边已经能定结果了，右边根本不会算。所以 if (p != NULL &amp;&amp; p-&gt;x &gt; 0) 这种写法是安全的，p 为空的时候右边不会执行。</p>
+<p>还有一点，浮点数不要用 == 比。0.1 + 0.2 存进去就不是 0.3，比出来永远是假，要改成看差值够不够小。</p>
+<h3 class="sub-title" id="s09-4">位运算</h3>
+<p>位运算是直接对着二进制位动手，有 &amp; | ^ ~ &lt;&lt; &gt;&gt;，分别是与、或、异或、取反、左移、右移。<br>平时写业务基本用不上，但标志位、权限、文件头、驱动这些地方到处都是。</p>
+<p>x &lt;&lt; 1 是乘 2，x &gt;&gt; 1 是除以 2，只对整数成立。<br>&amp; 常用来判断某一位是不是 1，| 常用来把某一位置 1，^ 常用来翻转某一位。</p>
+<h3 class="sub-title" id="s09-5">优先级</h3>
+<p>运算符的优先级表不用背，背了也会忘。<br>记两条就够用：乘除取余高于加减，算术高于比较，比较高于逻辑。<br>拿不准就加括号，括号不要钱，而且读代码的人会感谢你。</p>
+</section>
+<section class="chapter" id="s10">
+<h2 class="chapter-title"><span class="chapter-no">10</span>流程控制</h2>
+<p>到这儿为止，程序都是一条道走到黑。想让它在不同情况下走不同的路，就要用 if 和 switch。</p>
+<h3 class="sub-title" id="s10-1">if 和 else if 和 else</h3>
+<p>if 后面跟一个条件，条件为真就执行大括号里那段，为假就跳过。<br>想要二选一就加 else，想要多选一就串 else if，最后兜底用 else。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int score = 0;
+
+    printf("输入分数：");
+    scanf("%d", &amp;score);
+
+    if (score &gt;= 90) {
+        printf("优秀\n");
+    } else if (score &gt;= 60) {
+        printf("及格\n");
+    } else {
+        printf("不及格\n");
+    }
+    return 0;
+}</code></pre></div>
+<p>判断是从上往下一路比下去的，谁先成立就执行谁，执行完整个 if 结构就结束，后面的不再看。<br>所以顺序很重要，上面例子如果把 &gt;= 60 写在前面，90 分也会被判成及格。</p>
+<p>只有一句的时候大括号可以省，但建议一直写。<br>省掉大括号之后再加一行，很容易加到大括号外面去，这种错误编译器不报，只有你自己发现。</p>
+<h3 class="sub-title" id="s10-2">switch</h3>
+<p>当你要判断的是某几个固定的值，而不是范围，switch 比一串 else if 清楚。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int choice = 0;
+
+    printf("1 新建  2 删除  3 退出\n");
+    scanf("%d", &amp;choice);
+
+    switch (choice) {
+    case 1:
+        printf("新建\n");
+        break;
+    case 2:
+        printf("删除\n");
+        break;
+    case 3:
+        printf("退出\n");
+        break;
+    default:
+        printf("没有这个选项\n");
+    }
+    return 0;
+}</code></pre></div>
+<p>每个 case 后面要写 break，不写的话会继续往下执行下一个 case，这叫贯穿。<br>贯穿有时候是故意用的，比如几个 case 共用一段代码，但新手阶段基本都是忘了写。<br>switch 的判断值只能是整数或者字符，不能是字符串，也不能是浮点数，也不能写范围。</p>
+<h3 class="sub-title" id="s10-3">条件运算符</h3>
+<p>有一个偷懒的三目写法：条件 ? 成立时的值 : 不成立时的值。<br>比如 max = (a &gt; b) ? a : b; 一行就把 if 和 else 都写了。<br>简单的地方用它挺好，嵌套两层以上就别用了，读起来费劲。</p>
+<h3 class="sub-title" id="s10-4">四个常见坑</h3>
+<div class="note-box"><p class="note-title">注意</p><ol><li>if (a = 5) 是赋值，条件恒为真，要写 ==</li><li>if (x &gt; 0); 多了一个分号，条件成立的时候什么都不做</li><li>else 永远跟离它最近的那个没有配对的 if，缩进对不代表配对对</li><li>浮点数别用 == 判断相等，用差值小于一个很小的数来判断</li></ol></div>
+</section>
+<section class="chapter" id="s11">
+<h2 class="chapter-title"><span class="chapter-no">11</span>循环</h2>
+<p>重复的事情交给循环，不然你就得把同一段代码抄十遍。<br>C 语言里有三种循环：while、for、do while，能干的事其实是同一件，只是写法不同。</p>
+<h3 class="sub-title" id="s11-1">while 和 for</h3>
+<p>while 的规则最简单：条件成立就执行，执行完再回来看条件，不成立就往下走。<br>for 把初始化、条件、每轮结束后的更新写在一行里，一眼能看出循环几次，所以计数循环一般用 for。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int i = 1;
+
+    while (i &lt;= 5) {
+        printf("%d ", i);
+        i++;
+    }
+    printf("\n");
+
+    for (i = 1; i &lt;= 5; i++) {
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}</code></pre></div>
+<p>这两段输出一模一样，都是 1 2 3 4 5。<br>for 那三个部分都可以空着，for (;;) 就是死循环，等价于 while (1)。</p>
+<h3 class="sub-title" id="s11-2">do while</h3>
+<p>do while 和 while 的区别是它先执行一次再判断，所以循环体至少跑一遍。<br>适合那种必须先做一次再看要不要继续的场景，比如先读一次数据，读到了再决定还要不要读。</p>
+<h3 class="sub-title" id="s11-3">break 和 continue</h3>
+<p>break 是直接跳出整个循环，后面的轮次不跑了。<br>continue 是跳过这一轮剩下的部分，直接进下一轮，循环本身还在继续。<br>这两个在嵌套循环里只影响自己那一层，想一次跳出两层得想办法，比如加个标志位或者直接 return。</p>
+<h3 class="sub-title" id="s11-4">嵌套循环</h3>
+<p>循环里再套循环就是嵌套循环，外层跑一轮，内层要把自己跑完一轮。<br>所以两层的循环总次数是相乘的关系，外层 5 次内层 3 次，内层一共执行 15 次。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    for (int i = 1; i &lt;= 5; i++) {
+        for (int j = 1; j &lt;= i; j++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}</code></pre></div>
+<p>这段会打出一个直角三角形，i 控制行，j 控制这一行打几个星。<br>打印九九乘法表、图形、二维表格，都是这个套路。</p>
+<div class="note-box"><p class="note-title">注意</p><ol><li>循环条件里用 &lt;= 还是 &lt; 想清楚，差一个就是多跑一轮或者少跑一轮</li><li>死循环多半是忘了更新循环变量，或者更新写在了 continue 后面</li><li>数组遍历写 i &lt;= 5 会越界，数组只有 5 个元素的时候最大下标是 4</li></ol></div>
+</section>
+<section class="chapter" id="s12">
+<h2 class="chapter-title"><span class="chapter-no">12</span>数组</h2>
+<h3 class="sub-title" id="s12-1">定义和访问</h3>
+<p>数组就是把一堆同类型的东西排成一排，用同一个名字加下标来访问。<br>写法是 类型 名字[个数]; 比如 int nums[5]; 就是五个 int 挨在一起。</p>
+<p>下标从 0 开始，五个元素的下标是 0 到 4，不是 1 到 5。<br>这一点和数学课的习惯不一样，但 C 语言就是这么定的，习惯就好。</p>
+<p>定义的时候可以直接初始化：int nums[5] = {1, 2, 3, 4, 5};<br>个数也可以不写，int nums[] = {1, 2, 3}; 编译器会自己数出来是 3 个。<br>只初始化一部分的话，剩下的自动补 0，比如 int nums[5] = {1, 2}; 后三个都是 0。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int nums[5] = { 4, 1, 3, 5, 2 };
+    int sum = 0;
+
+    for (int i = 0; i &lt; 5; i++) {
+        sum += nums[i];
+    }
+
+    printf("sum = %d\n", sum);
+    return 0;
+}</code></pre></div>
+<h3 class="sub-title" id="s12-2">遍历</h3>
+<p>数组和循环是天生一对，遍历就写 for (int i = 0; i &lt; 个数; i++)。<br>这里写 &lt; 个数，不要写 &lt;=，因为最大下标是 个数 减 1。<br>数组自己不知道有多长，sizeof(nums) / sizeof(nums[0]) 能算出来，但传进函数之后就只剩一个指针了，长度得另外传。</p>
+<h3 class="sub-title" id="s12-3">二维数组</h3>
+<p>二维数组就是数组的数组，int grid[2][3]; 可以想成两行三列的表格。<br>访问写 grid[行][列]，初始化写 int grid[2][3] = { {1,2,3}, {4,5,6} };</p>
+<p>内存里它其实还是一长条，先放完第一行再放第二行，所谓二维只是给人看的。</p>
+<h3 class="sub-title" id="s12-4">越界</h3>
+<p>C 语言不检查下标，你写 nums[5] 它照样能编过，然后去读写隔壁的内存。<br>这就是 C 语言不安全的地方之一，后果轻则数据被改乱，重则程序直接崩，最麻烦的是有时候看起来一切正常。<br>所以下标的范围要自己在脑子里守住，别让循环多跑一轮。</p>
+<h3 class="sub-title" id="s12-5">经典例子：冒泡排序</h3>
+<p>把一组数从小到大排好，最直观的办法就是冒泡：相邻两个比，前面的大就交换，一轮下来最大的那个就漂到最后。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a[6] = { 5, 2, 9, 1, 7, 3 };
+    int n = 6;
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                int t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+        }
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", a[i]);
+    }
+    printf("\n");
+    return 0;
+}</code></pre></div>
+<p>内层循环每跑完一轮，最大的就到位了，所以下一轮可以少比一个，这就是 n - 1 - i 的由来。<br>交换两个变量必须借一个临时变量，直接 a[j] = a[j+1] 会把原来的值覆盖掉。</p>
+</section>
+<section class="chapter" id="s13">
+<h2 class="chapter-title"><span class="chapter-no">13</span>字符串</h2>
+<h3 class="sub-title" id="s13-1">字符数组和结尾的 \0</h3>
+<p>C 语言里没有专门的字符串类型，字符串就是一个 char 数组，只不过约定结尾必须有一个 \0。<br>\0 不是数字 0，是编号为 0 的那个字符，看不见也打不出来，它唯一的作用是告诉程序：到这儿结束了。</p>
+<p>所以 char name[5] = "usagi"; 其实占用了 5 个格，正好放 5 个字母再加不下结尾，编译会警告。<br>实际要写成 char name[6] 才够，记住一句话：能放 n 个字符的数组，最多装 n - 1 个字符，剩下一个给结尾。</p>
+<p>这个结尾一旦丢了，printf 就会一直往后读，读到别人的内存里去，直到碰巧遇到一个 \0，输出的就是一堆乱码。</p>
+<h3 class="sub-title" id="s13-2">常用字符串函数</h3>
+<p>这些函数都在 string.h 里，用之前要 include。<br>strlen 算长度，不算结尾的 \0。<br>strcpy 是把一个字符串复制到另一个里，目标要够大不然会溢出。<br>strcat 是接在后面，strcmp 是比较，返回 0 表示相等。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char name[32] = "usagi";
+
+    printf("%s 长度 %zu\n", name, strlen(name));
+
+    strcpy(name, "reisen");
+    printf("%s\n", name);
+
+    if (strcmp(name, "reisen") == 0) {
+        printf("是同一个名字\n");
+    }
+    return 0;
+}</code></pre></div>
+<p>字符串的比较不能用 ==，因为 == 比的是两个地址是不是同一个，不是内容。<br>这也是新手很常踩的一个坑，两个内容一模一样的字符串用 == 比出来可能是假。</p>
+<h3 class="sub-title" id="s13-3">完整例子：判断回文</h3>
+<p>回文就是正着读反着读一样，思路是拿两个下标，一个从头一个从尾，往中间靠，碰到不一样的就不是。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char s[100];
+    int left = 0;
+    int right = 0;
+    int ok = 1;
+
+    if (fgets(s, sizeof(s), stdin) == NULL) {
+        return 1;
+    }
+    s[strcspn(s, "\n")] = '\0';
+
+    right = (int)strlen(s) - 1;
+    while (left &lt; right) {
+        if (s[left] != s[right]) {
+            ok = 0;
+            break;
+        }
+        left++;
+        right--;
+    }
+
+    printf(ok ? "是回文\n" : "不是回文\n");
+    return 0;
+}</code></pre></div>
+</section>
+<section class="chapter" id="s14">
+<h2 class="chapter-title"><span class="chapter-no">14</span>函数</h2>
+<p>代码一长，全塞在 main 里就没法看了。函数的作用就是把一段能独立干的活包起来，起个名字，用的时候喊一声。</p>
+<h3 class="sub-title" id="s14-1">定义、声明和调用</h3>
+<p>定义是把这个函数具体干什么写出来，声明是提前告诉编译器有这么个东西。<br>函数写在 main 后面的话，main 里调用之前要先声明，不然编译器会说找不到。<br>写在 main 前面就不用声明了，因为编译器已经看过了。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int add(int a, int b);   /* 声明：先打个招呼 */
+
+int add(int a, int b)    /* 定义：具体怎么加 */
+{
+    return a + b;
+}
+
+int main(void)
+{
+    printf("%d\n", add(1, 2));
+    return 0;
+}</code></pre></div>
+<h3 class="sub-title" id="s14-2">返回值和参数</h3>
+<p>括号里是参数，是外面传进来的东西，可以有零个到很多个。<br>前面的类型是返回值，return 把结果送回去，送回去的类型要和写的一致。<br>不需要返回东西的时候写 void，比如 void print_hello(void)。</p>
+<p>一个函数最好只干一件事，名字要能说出来它干了什么。<br>函数太长、参数太多，通常说明它该拆了。</p>
+<h3 class="sub-title" id="s14-3">参数是按值传递的</h3>
+<p>C 语言的参数是复制一份进去的，函数里改的只是那份副本，外面的变量纹丝不动。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+void add_one(int x)
+{
+    x = x + 1;
+}
+
+int main(void)
+{
+    int a = 10;
+
+    add_one(a);
+    printf("%d\n", a);   /* 还是 10 */
+    return 0;
+}</code></pre></div>
+<p>想真的改到外面那个变量，就得传地址进去，这个要到指针那一节才讲得透。</p>
+<h3 class="sub-title" id="s14-4">局部变量和全局变量</h3>
+<p>写在函数里面的变量叫局部变量，出了这个函数就没了。<br>写在所有函数外面的叫全局变量，整个文件都能用，程序跑完才销毁。<br>全局变量看着方便，用多了会很难查问题，因为任何一个函数都可能偷偷改它，所以能不用就不用。</p>
+<p>局部变量前面加 static，它就变成只初始化一次、函数退出也不销毁的变量。<br>这个在计数器、缓存这类场景里偶尔用得上。</p>
+<h3 class="sub-title" id="s14-5">递归</h3>
+<p>递归就是函数自己调用自己，把大问题拆成同样形状的小问题。<br>写递归必须有一个能停下来的条件，不然会一直调下去，直到栈被撑爆，程序直接崩。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int fact(int n)
+{
+    if (n &lt;= 1) {
+        return 1;
+    }
+    return n * fact(n - 1);
+}
+
+int main(void)
+{
+    printf("%d\n", fact(5));
+    return 0;
+}</code></pre></div>
+<p>递归写起来短，但每一次调用都要占一层栈，层数太深会溢出。<br>所以能用循环解决的，优先用循环，递归留给树、目录这类天生就分层的结构。</p>
+</section>
+<section class="chapter" id="s15">
+<h2 class="chapter-title"><span class="chapter-no">15</span>指针</h2>
+<p>指针是 C 语言的分水岭，也是它快、它危险的原因。<br>说白了指针就是一个装地址的变量，它不装数据本身，装的是数据住在哪。</p>
+<h3 class="sub-title" id="s15-1">取地址和解引用</h3>
+<p>&amp; 是取地址，* 是解引用。<br>int *p = &amp;a; 的意思是 p 指向 a，p 里存的是 a 的地址。<br>*p 就是顺着这个地址找到 a 本身，改 *p 等于改 a。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a = 10;
+    int *p = &amp;a;
+
+    printf("%d\n", a);            /* 10 */
+    printf("%p\n", (void *)&amp;a);   /* a 的地址 */
+    printf("%p\n", (void *)p);    /* 同一个地址 */
+    printf("%d\n", *p);           /* 10 */
+
+    *p = 20;
+    printf("%d\n", a);            /* 20 */
+    return 0;
+}</code></pre></div>
+<p>地址每次运行都可能不一样，所以别把看到的数字当成固定的。<br>打印地址用 %p，而且要转成 void *，不然有的编译器会警告。</p>
+<h3 class="sub-title" id="s15-2">指针作为参数</h3>
+<p>想通过函数改到外面的变量，就把地址传进去。<br>最经典的例子是交换两个数，值传递做不到，指针可以。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+void swap(int *a, int *b)
+{
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int main(void)
+{
+    int x = 1;
+    int y = 2;
+
+    swap(&amp;x, &amp;y);
+    printf("%d %d\n", x, y);   /* 2 1 */
+    return 0;
+}</code></pre></div>
+<p>scanf 要加 &amp; 也是同一个道理，它需要知道往哪块内存里写。</p>
+<h3 class="sub-title" id="s15-3">指针和数组</h3>
+<p>数组名在大多数场合会退化成指向第一个元素的指针，所以 int *p = a; 和 int *p = &amp;a[0]; 是一回事。<br>指针也能用下标：p[1] 等价于 *(p + 1)。<br>但指针加法是按元素走的，不是按字节，p + 1 是下一个 int，不是下一个字节。</p>
+<p>区别也有：数组名不能被赋值，p 可以变。<br>还有 sizeof，sizeof(数组) 是整个数组的大小，sizeof(指针) 只是一个地址的大小。</p>
+<h3 class="sub-title" id="s15-4">空指针和野指针</h3>
+<p>指针没指向任何东西的时候要写成 NULL，用它之前先判断。<br>没初始化的指针叫野指针，它里面是随机的地址，解引用它就是在碰运气。<br>用完之后把指针置成 NULL，能少掉很多莫名其妙的崩溃。</p>
+<div class="note-box"><p class="note-title">注意</p><ol><li>指针一定要先指向合法的内存再用，别拿随机地址解引用</li><li>free 掉之后原来的指针要置 NULL，不然它就成了悬空指针</li><li>函数返回局部变量的地址是错的，那个地址在函数结束之后就失效了</li><li>指针类型要对上，int * 别硬塞给 double *，读出来的东西是乱的</li></ol></div>
+</section>
+<section class="chapter" id="s16">
+<h2 class="chapter-title"><span class="chapter-no">16</span>结构体</h2>
+<p>数组只能装同一种类型，可现实里的东西往往是一堆不同类型的组合，比如一个学生有学号、名字、分数。<br>结构体就是把这些捆在一起，变成一个自己的类型。</p>
+<h3 class="sub-title" id="s16-1">定义和使用</h3>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+struct Student {
+    int id;
+    char name[32];
+    int score;
+};
+
+int main(void)
+{
+    struct Student s = { 1, "usagi", 95 };
+
+    printf("%d %s %d\n", s.id, s.name, s.score);
+
+    struct Student *p = &amp;s;
+    p-&gt;score = 100;
+    printf("%d\n", s.score);
+    return 0;
+}</code></pre></div>
+<p>访问成员用点，指针访问成员用箭头 -&gt;，p-&gt;score 等价于 (*p).score。<br>箭头只是为了少写一对括号，用起来更顺眼。</p>
+<p>类型名前面那个 struct 每次都写有点烦，可以用 typedef 起个别名：<br>typedef struct Student Student; 之后就能直接写 Student s;</p>
+<p>定义和 typedef 可以合在一起写，typedef struct { int id; } Student; 这样连名字都省了。</p>
+<h3 class="sub-title" id="s16-2">结构体数组</h3>
+<p>结构体数组就是一堆结构体排在一起，struct Student list[100];<br>遍历、排序、查找都按普通数组的套路来，只是每个元素有多个字段。</p>
+<p>比较两个结构体不能用 ==，要一个字段一个字段比，或者用 memcmp。</p>
+<h3 class="sub-title" id="s16-3">枚举和联合</h3>
+<p>枚举就是给一串整数起名字，enum Color { RED, GREEN, BLUE };<br>RED 是 0，GREEN 是 1，BLUE 是 2，从 0 开始自动排，也可以自己指定。<br>用枚举比直接写数字好，代码里看到 RED 就知道什么意思，看到 0 要想半天。</p>
+<p>联合 union 和结构体长得像，但它的成员共用同一块内存，同一时间只能用一个。<br>省内存的地方用得上，平时写业务基本碰不到。</p>
+<h3 class="sub-title" id="s16-4">结构体的大小不等于成员之和</h3>
+<p>结构体在内存里会对齐，为的是让 CPU 读得快。<br>所以 struct { char c; int i; } 往往不是 5 字节，而是 8 字节，中间塞了 3 个填充字节。<br>写文件或者走网络的时候直接把这坨内存原样倒出去，读回来可能就对不上了。</p>
+</section>
+<section class="chapter" id="s17">
+<h2 class="chapter-title"><span class="chapter-no">17</span>动态内存</h2>
+<p>前面那些变量和数组，大小在写代码的时候就定死了。<br>如果要等程序跑起来才知道要多少，就得在运行时向系统要，这叫动态内存。</p>
+<h3 class="sub-title" id="s17-1">程序的内存分区</h3>
+<p>一个程序的内存大概分几块：栈放局部变量，堆放 malloc 要来的，全局区放全局变量和静态变量，代码段放编译好的指令。<br>栈很小，一般几 MB，递归太深会爆；堆大得多，用完要自己还。<br>所以“栈溢出”和“内存泄漏”是两回事，前者是地方不够，后者是借了不还。</p>
+<h3 class="sub-title" id="s17-2">malloc 和 free</h3>
+<p>malloc 要一块内存，参数是字节数，返回的是 void *，要转成自己要的类型。<br>calloc 和 malloc 差不多，但它会把内存清成 0。<br>realloc 是把已经要到的内存改大或者改小。<br>free 是把内存还回去，不还就一直占着，这叫内存泄漏。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void)
+{
+    int n = 0;
+
+    printf("要几个数：");
+    if (scanf("%d", &amp;n) != 1 || n &lt;= 0) {
+        return 1;
+    }
+
+    int *nums = (int *)malloc((size_t)n * sizeof(int));
+    if (nums == NULL) {
+        printf("内存不够\n");
+        return 1;
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        nums[i] = i * i;
+    }
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", nums[i]);
+    }
+    printf("\n");
+
+    free(nums);
+    nums = NULL;
+    return 0;
+}</code></pre></div>
+<p>malloc 有可能失败，失败会返回 NULL，所以要判断。<br>算字节数的时候用 sizeof(int) 乘个数，别自己写 4，换个平台 int 就不一定是 4 了。</p>
+<h3 class="sub-title" id="s17-3">realloc</h3>
+<p>数组不够用的时候可以 realloc 扩一下。<br>它可能把原来的内存搬到别处，所以返回值一定要接住，不要直接写回原来的指针，万一失败原来的地址就丢了。<br>正确写法是先接一个临时指针，成功了再赋回去。</p>
+<h3 class="sub-title" id="s17-4">四种必须避免的错误</h3>
+<div class="note-box"><p class="note-title">注意</p><ol><li>申请了不 free，程序跑久了内存越吃越多，这叫泄漏</li><li>free 两次，或者 free 完之后接着用，这叫重复释放和悬空指针</li><li>写到申请范围外面去，堆上的越界比栈上更难查，可能当场不报错</li><li>malloc 之后没判断 NULL 就直接用，内存紧张的时候必崩</li></ol></div>
+</section>
+<section class="chapter" id="s18">
+<h2 class="chapter-title"><span class="chapter-no">18</span>文件</h2>
+<p>程序一关，内存里的东西全没了。想让它留下来，就得写进文件。</p>
+<h3 class="sub-title" id="s18-1">打开、读写、关闭</h3>
+<p>用 fopen 打开，参数是路径和模式。<br>"r" 是读，文件不存在就失败；"w" 是写，文件不存在就新建，存在就先清空；"a" 是追加，在末尾接着写。<br>用完必须 fclose，不关的话数据可能还在缓冲区里没落地。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    FILE *fp = fopen("hello.txt", "w");
+    if (fp == NULL) {
+        printf("打开失败\n");
+        return 1;
+    }
+    fprintf(fp, "%d %s\n", 1, "usagi");
+    fclose(fp);
+
+    char line[128];
+    fp = fopen("hello.txt", "r");
+    if (fp == NULL) {
+        return 1;
+    }
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        printf("%s", line);
+    }
+    fclose(fp);
+    return 0;
+}</code></pre></div>
+<p>fprintf 和 printf 用法一样，只是多一个文件指针。<br>读的时候用 fgets 一行一行读，读到结尾它会返回 NULL，循环就自然结束了。</p>
+<div class="note-box"><p class="note-title">注意</p><ol><li>fopen 一定要判断返回值，路径写错、权限不够都会返回 NULL</li><li>忘记 fclose 会导致写进去的内容不全，尤其是程序异常退出的时候</li><li>用 "w" 打开一个已经有内容的文件，内容会立刻被清空，没有后悔药</li></ol></div>
+</section>
+<section class="chapter" id="s19">
+<h2 class="chapter-title"><span class="chapter-no">19</span>预处理</h2>
+<p>以 # 开头的那些行不是 C 语句，是交给预处理器在编译之前处理的。</p>
+<p>#include 是把另一个文件的内容原样搬过来，尖括号是找系统目录，双引号是先找当前目录。<br>#define 是文本替换，比如 #define MAX 100，之后代码里的 MAX 都会被换成 100。<br>带参数的宏也能写，#define SQUARE(x) ((x) * (x))，但每个参数和整体都要加括号，不然展开之后优先级会乱。</p>
+<p>#ifndef 和 #define 配起来叫头文件保护，防止同一个头文件被 include 两次导致重复定义。</p>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#ifndef STUDENT_H
+#define STUDENT_H
+
+struct Student {
+    int id;
+    char name[32];
+};
+
+#endif</code></pre></div>
+<p>现在的编译器大多支持 #pragma once，一行就够了，效果一样。</p>
+<p>预处理不检查语法，它只做文本替换，所以宏写错了报错信息会很难看懂。<br>能用 const 和 inline 函数的地方，尽量别用宏。</p>
+</section>
+<section class="chapter" id="s20">
+<h2 class="chapter-title"><span class="chapter-no">20</span>综合项目：月兔清单</h2>
+<p>把前面这些拼起来做个小东西：一个能在终端里跑的待办清单。<br>功能不多，添加、查看、标记完成、退出，正好把结构体、数组、循环、字符串都用上。</p>
+<h3 class="sub-title" id="s20-1">要做什么</h3>
+<p>一个 Item 结构体，装标题和是否完成。<br>一个数组装所有条目，再配一个计数。<br>主循环打印菜单读选择，用 switch 分发。</p>
+<h3 class="sub-title" id="s20-2">完整代码</h3>
+<div class="code-block"><div class="code-bar"><span class="code-file">代码</span><button class="copy-code" type="button"><span class="copy-label">复制</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#define MAX_ITEMS 100
+#define TITLE_LEN 64
+
+struct Item {
+    char title[TITLE_LEN];
+    int done;
+};
+
+static struct Item items[MAX_ITEMS];
+static int item_count = 0;
+
+static void drop_line(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' &amp;&amp; c != EOF) {
+    }
+}
+
+static void read_line(char *buf, int size)
+{
+    if (fgets(buf, size, stdin) == NULL) {
+        buf[0] = '\0';
+        return;
+    }
+    buf[strcspn(buf, "\n")] = '\0';
+}
+
+static void add_item(void)
+{
+    char title[TITLE_LEN];
+
+    if (item_count &gt;= MAX_ITEMS) {
+        printf("清单满了\n");
+        return;
+    }
+
+    printf("要做什么：");
+    read_line(title, TITLE_LEN);
+    if (title[0] == '\0') {
+        printf("空的，不加\n");
+        return;
+    }
+
+    strcpy(items[item_count].title, title);
+    items[item_count].done = 0;
+    item_count++;
+}
+
+static void list_items(void)
+{
+    if (item_count == 0) {
+        printf("还没有事情要做\n");
+        return;
+    }
+
+    for (int i = 0; i &lt; item_count; i++) {
+        printf("%2d. [%c] %s\n",
+               i + 1,
+               items[i].done ? 'x' : ' ',
+               items[i].title);
+    }
+}
+
+static void finish_item(void)
+{
+    int index = 0;
+
+    list_items();
+    if (item_count == 0) {
+        return;
+    }
+
+    printf("完成第几个：");
+    if (scanf("%d", &amp;index) != 1) {
+        drop_line();
+        return;
+    }
+    drop_line();
+
+    if (index &lt; 1 || index &gt; item_count) {
+        printf("没有这一项\n");
+        return;
+    }
+    items[index - 1].done = 1;
+}
+
+int main(void)
+{
+    int choice = 0;
+
+    for (;;) {
+        printf("\n1 添加  2 查看  3 完成  4 退出\n&gt; ");
+
+        if (scanf("%d", &amp;choice) != 1) {
+            drop_line();
+            continue;
+        }
+        drop_line();
+
+        switch (choice) {
+        case 1:
+            add_item();
+            break;
+        case 2:
+            list_items();
+            break;
+        case 3:
+            finish_item();
+            break;
+        case 4:
+            return 0;
+        default:
+            printf("没有这个选项\n");
+            break;
+        }
+    }
+}</code></pre></div>
+<h3 class="sub-title" id="s20-3">编译和运行</h3>
+<p>把代码存成 todo.c，放在一个干净的目录里。<br>命令行里 gcc todo.c -o todo，然后 todo.exe 跑起来。<br>在 Visual studio 里新建空项目，把 todo.c 加进去，Ctrl + F5 直接跑。</p>
+<h3 class="sub-title" id="s20-4">几个实现细节</h3>
+<p>drop_line 是把输入里剩下的回车吃掉，不然下一次 fgets 会读到空行。<br>scanf 读数字的时候会留下一个回车，这个回车必须清掉，这是命令行程序最常出问题的地方。<br>read_line 里把结尾的 \n 剪掉，不然打印出来会多一个空行。<br>数组开成 static 是为了不在栈上占地方，100 个 64 字节的条目还好，再多就该用 malloc 了。</p>
+<h3 class="sub-title" id="s20-5">可以自己加的东西</h3>
+<p>存到文件里，下次启动接着用，这一步要复习文件那一节。<br>加一个删除功能，注意删除之后要把后面的元素往前挪，不然中间会留个空。<br>按标题排序，把冒泡排序改一改就能用。<br>用 malloc 换掉固定大小的数组，条目想加多少加多少。</p>
+</section>
+<section class="chapter" id="s21">
+<h2 class="chapter-title"><span class="chapter-no">21</span>最后</h2>
+<p>到这儿，C 语言该有的东西基本都过了一遍：变量、运算符、分支、循环、数组、字符串、函数、指针、结构体、动态内存、文件、预处理。<br>这些东西不算多，但每一个都能往下挖很深，现在这个深度足够写点小工具了。</p>
+<p>学语言和学游泳一样，看教程看再多，不下水还是不会。<br>找点小东西自己写：计算器、猜数字、通讯录、文件统计，随便什么，只要是自己想的，写起来就比抄例子有劲。<br>写崩了也别怕，C 语言的报错虽然不好看，但每一条都指着一个具体的位置，顺着找总能找到。</p>
+<p>这个网站不保证内容全对，发现哪里写错了，或者哪句话看不懂，就当是给你留的练习题。</p>
+</section>
+<div class="page-foot"><span class="foot-page">页面 2 · C语言教程</span><br>© 2026 铃仙-live-妖梦</div>
+</div>
+</article>
+</main>
+</div>
+</div>
+<div class="backdrop js-backdrop"></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

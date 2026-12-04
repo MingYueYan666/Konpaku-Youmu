@@ -1,0 +1,26 @@
+不会html欸，那就用这个表示吧 
+
+<Grid Background="White">
+     <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="1*"/>
+         <ColumnDefinition Width="5*"/>
+     </Grid.ColumnDefinitions>
+     <Grid Background="DarkGray" Grid.Column="0">
+         <!--教程页章节导航栏 -->
+         <TreeView>
+             
+         </TreeView>
+     </Grid>
+     <Grid Background="LightGray" Grid.Column="1">
+         <Grid.RowDefinitions>
+             <RowDefinition Height="40"/>
+             <RowDefinition/>
+         </Grid.RowDefinitions>
+         <Grid Grid.Row="0" Background="Gray">
+             <!-- 页面标题 和 导航栏 -->
+         </Grid>
+         <Border CornerRadius="15">
+             <!-- 网站文字 其他板块 -->
+         </Border>
+     </Grid>
+ </Grid>

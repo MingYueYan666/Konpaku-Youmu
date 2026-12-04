@@ -1,42 +1,179 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>音乐欣赏 - 兔子站</title>
+    <title>铃仙-live-妖梦 – 音乐界面</title>
     <!-- 外部资源 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
     
-    <!-- 自定义样式 -->
-    <link rel="stylesheet" href="music.css">
-</head>
-<body class="min-h-screen bg-gray-50 dark:bg-dark-200 text-gray-800 dark:text-gray-200 transition-colors duration-300">
-    <!-- 导航栏 -->
-    <nav class="glass sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-2">
-                <img src="image/icon.png" alt="兔子站图标" class="w-10 h-10 rounded-full">
-                <span class="text-xl font-bold text-primary dark:text-secondary">兔子站</span>
-            </div>
-            <div class="flex items-center space-x-4">
-                <a href="index.html" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200 dark:hover:bg-dark-100 transition-colors">首页</a>
-                <a href="opengl-tutorial.html" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200 dark:hover:bg-dark-100 transition-colors">OpenGL教程</a>
-                <a href="#" class="px-3 py-2 rounded-md text-sm font-medium bg-primary/20 text-primary dark:bg-secondary/20 dark:text-secondary">音乐</a>
-                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-dark-100 transition-colors">
-                    <i class="fa fa-moon-o dark:hidden" aria-hidden="true"></i>
-                    <i class="fa fa-sun-o hidden dark:block text-yellow-400" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4a4a4a',
+                        secondary: '#808080',
+                        dark: {
+                            100: '#1e293b',
+                            200: '#0f172a',
+                            300: '#020617'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .glass {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .dark .glass {
+                background: rgba(15, 23, 42, 0.7);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .vinyl-shadow {
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.3);
+            }
+            .audio-wave span {
+                display: block;
+                width: 3px;
+                margin: 0 2px;
+                background-color: theme('colors.secondary');
+                animation: wave 1.2s infinite ease-in-out;
+            }
+            .dark .audio-wave span {
+                background-color: theme('colors.primary');
+            }
+            @keyframes wave {
+                0%, 100% { height: 10px; }
+                50% { height: 40px; }
+            }
+            .audio-wave span:nth-child(2) { animation-delay: 0.1s; }
+            .audio-wave span:nth-child(3) { animation-delay: 0.2s; }
+            .audio-wave span:nth-child(4) { animation-delay: 0.3s; }
+            .audio-wave span:nth-child(5) { animation-delay: 0.4s; }
+            .playlist-tab-active {
+                border-bottom: 2px solid theme('colors.secondary');
+                color: theme('colors.secondary');
+            }
+            .dark .playlist-tab-active {
+                border-bottom: 2px solid theme('colors.primary');
+                color: theme('colors.primary');
+            }
+            .playlist-fade-enter {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            .playlist-fade-enter-active {
+                opacity: 1;
+                transform: translateY(0);
+                transition: opacity 300ms, transform 300ms;
+            }
+        }
+        
+        /* 基础样式 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        .dark ::-webkit-scrollbar-track { background: #1e293b; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        
+        
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .dark input[type="range"] { background: rgba(255, 255, 255, 0.1); }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: theme('colors.secondary');
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .dark input[type="range"]::-webkit-slider-thumb { background: theme('colors.primary'); }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-rotate { animation: rotate 10s linear infinite; }
+    </style>
 
-    <!-- 主内容区 -->
-    <main class="container mx-auto px-4 py-8">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+(function () {
+    try {
+        var saved = localStorage.getItem("rabbit-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle("dark", theme === "dark");
+    } catch (error) { /* ignore */ }
+})();
+</script>
+</head>
+<body class="site-body">
+<a class="skip-link" href="#content">跳到正文</a>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html">
+<img class="brand-mark" src="assets/img/rabbit-icon.webp" alt="">
+<span class="brand-copy">
+<span class="brand-name">铃仙-live-妖梦</span>
+<span class="brand-sub">TSUKI USAGI NOTES</span>
+</span>
+</a>
+<div class="sidebar-scroll">
+<p class="sidebar-kicker">章节导航</p>
+<nav class="tree" aria-label="章节导航">
+<details class="tree-group" open><summary class="tree-root">本页说明</summary><ul class="tree-list"><li><a class="tree-link" href="#m01"><span class="tree-no">01</span><span class="tree-label">页面上有什么</span></a></li><li><a class="tree-link" href="#m02"><span class="tree-no">02</span><span class="tree-label">怎么用</span></a></li><li><a class="tree-link" href="#m03"><span class="tree-no">03</span><span class="tree-label">为什么有时候点开没歌</span></a></li></ul></details><details class="tree-group" open><summary class="tree-root">站点</summary>
+<ul class="tree-list"><li><a class="tree-link" href="index.html">首页</a></li><li><a class="tree-link" href="c-tutorial.html">C 语言教程</a></li><li><a class="tree-link is-current" href="music.html">音乐</a></li><li><a class="tree-link" href="music-principle.html">音乐播放器原理</a></li><li><a class="tree-link" href="about.html">关于</a></li></ul></details>
+</nav>
+</div>
+<p class="sidebar-foot">铃仙-live-妖梦 – 音乐界面</p>
+</aside>
+<div class="workarea">
+<header class="topbar">
+<button class="drawer-toggle js-drawer-toggle" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+<p class="topbar-title">音乐界面</p>
+<nav class="topnav" aria-label="主导航"><a class="nav" href="index.html">首页</a><a class="nav" href="c-tutorial.html">C 语言教程</a><a class="nav is-active" href="music.html" aria-current="page">音乐</a><a class="nav" href="about.html">关于</a></nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.2 14.2A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z"/></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+</button>
+</header>
+<main class="content" id="content">
+<article class="card player-frame">
+<div class="music-intro">
+<h1>音乐</h1>
+<p>这个页面就干一件事：放歌。<br>歌不是存在站里的，是从网易云那边借来的，所以能不能放得看那边给不给面子。</p>
+<p>它是怎么响起来的，写在 <a class="link-btn" href="music-principle.html">音乐播放器原理</a> 那一页。</p>
+</div>
+<div class="player-body">
+
         <!-- 自动加载提示 -->
-        <section class="max-w-5xl mx-auto mb-6" data-aos="fade-down">
+        <section class="max-w-5xl mx-auto mb-6">
             <div class="glass rounded-xl p-4 flex items-center">
                 <i class="fa fa-info-circle text-primary mr-3 text-lg"></i>
                 <p class="text-sm">正在自动加载推荐歌单... <span id="loading-status">0/3</span></p>
@@ -44,7 +181,7 @@
         </section>
 
         <!-- 错误提示区 -->
-        <section id="fetch-error" class="max-w-5xl mx-auto mb-6 hidden" data-aos="fade-down">
+        <section id="fetch-error" class="max-w-5xl mx-auto mb-6 hidden">
             <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 flex items-center">
                 <i class="fa fa-exclamation-circle text-red-500 mr-3 text-lg"></i>
                 <div>
@@ -59,7 +196,7 @@
         </section>
 
         <!-- 歌单提取区域（附加功能） -->
-        <section class="max-w-5xl mx-auto mb-10" data-aos="fade-down">
+        <section class="max-w-5xl mx-auto mb-10">
             <div class="glass rounded-xl p-6">
                 <h2 class="text-2xl font-bold mb-4">附加功能：网易云歌单提取</h2>
                 <div class="flex flex-col sm:flex-row gap-4">
@@ -83,7 +220,7 @@
 
         <!-- 音乐播放器 -->
         <section class="max-w-5xl mx-auto mb-16">
-            <div class="glass rounded-xl overflow-hidden" data-aos="zoom-in">
+            <div class="glass rounded-xl overflow-hidden">
                 <div class="p-8 flex flex-col lg:flex-row">
                     <!-- 左侧：黑胶唱片和播放控制 -->
                     <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-8">
@@ -153,16 +290,14 @@
                     <!-- 右侧：播放列表 -->
                     <div class="lg:w-1/2">
                         <!-- 歌单切换标签 -->
-                        <!-- 只展示修改的核心部分，其他内容不变 -->
-                        <!-- 歌单切换标签（修改后） -->
-                        <div class="bg-white/10 dark:bg-dark-100/50 rounded-t-lg p-4" id="playlist-tabs-container">
-                            <div class="flex flex-wrap gap-3" id="playlist-tabs">
-                                <div class="playlist-tab py-2 px-4 cursor-pointer font-medium playlist-tab-active rounded-full" data-playlist-id="all">
+                        <div class="bg-white/10 dark:bg-dark-100/50 rounded-t-lg p-4 overflow-x-auto">
+                            <div class="flex space-x-6 min-w-max" id="playlist-tabs">
+                                <div class="playlist-tab whitespace-nowrap py-2 px-1 cursor-pointer font-medium playlist-tab-active" data-playlist-id="all">
                                     全部歌曲
                                 </div>
                             </div>
                         </div>
-
+                        
                         <!-- 歌单内容区域 -->
                         <div class="bg-white/10 dark:bg-dark-100/50 rounded-b-lg p-4 max-h-[320px] overflow-y-auto">
                             <h3 class="text-xl font-semibold mb-4 flex items-center">
@@ -189,7 +324,7 @@
         </section>
 
         <!-- 歌曲信息 -->
-        <section class="glass rounded-xl p-8 mb-16" data-aos="fade-up">
+        <section class="glass rounded-xl p-8 mb-16">
             <h2 class="text-2xl font-bold mb-6">关于当前播放</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="song-info-container">
                 <div>
@@ -210,23 +345,957 @@
                 </div>
             </div>
         </section>
-    </main>
+    
+</div>
+<div class="doc music-doc">
+<section class="chapter" id="m01"><h2 class="chapter-title">页面上有什么</h2>
+<p>上面是播放器：一张转着的唱片、封面、歌名、歌手、进度条、音量条，还有上一首、播放、下一首、随机、单曲循环这几个按钮。<br>下面是歌单：左边一排标签切换歌单，右边是这个歌单里的歌，点一下就放。<br>最上面还有两行提示，一行是正在加载，一行是加载失败的时候给你重试用。</p>
+</section>
+<section class="chapter" id="m02"><h2 class="chapter-title">怎么用</h2>
+<p>打开页面它自己会去加载配置好的那几个歌单，不用你点。<br>想听别的歌单，把网易云的歌单链接贴到输入框里，点提取歌单。<br>进度条和音量条都能拖，拖动的时候不会卡，松开就跳到那个位置。</p>
+</section>
+<section class="chapter" id="m03"><h2 class="chapter-title">为什么有时候点开没歌</h2>
+<p>因为它依赖网易云的第三方接口，接口挂了、限流了、你网络不通，都会加载不出来。<br>这时候页面会把失败的原因写出来，给一个重试按钮，不会白屏，也不会让你以为是自己的问题。<br>具体怎么实现的，写在后面的「音乐播放器原理」那一页。</p>
+</section>
+</div>
+</article>
+</main>
+</div>
+</div>
+<div class="backdrop js-backdrop"></div>
+<script src="assets/js/site.js"></script>
+
 
     <!-- 页脚 -->
-<footer class="glass py-6">
-    <div class="container mx-auto px-4 text-center">
-        <!-- 备案号链接放在 text-center 容器内，实现居中 -->
-        <a href="https://icp.gov.moe/?keyword=20251045" target="_blank" class="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">萌ICP备20251045号</a>
-        <p class="text-gray-600 dark:text-gray-400 mt-2">
-            © 2025 兔子站 | C++/OpenGL/GLFW 渲染演示
-        </p>
-        <p class="text-sm text-gray-500 dark:text-gray-500 mt-2">
-            本网站仅供学习和演示使用，图片仅供观赏
-        </p>
-    </div>
-</footer>
+    
 
-    <!-- 自定义脚本 -->
-    <script src="music.js"></script>
+    <script>
+        // 要自动加载的歌单ID（已验证有效的公开歌单）
+        const AUTO_LOAD_PLAYLIST_IDS = [
+            '9952193477',
+            '8697968653',  // 森永真由美（已验证有效）
+            '13965546585', // 经典华语（公开歌单）
+            '13447929909'  // 云音乐热歌榜（公开歌单）
+        ];
+        // 使用Meting API获取歌单（已验证该API格式）
+        const METING_API = 'https://api.injahow.cn/meting/?server=netease&type=playlist&id=';
+        // 用于获取歌单详情（包括名称）的API
+        const PLAYLIST_DETAIL_API = 'https://api.injahow.cn/meting/?server=netease&type=detail&id=';
+        
+        // 歌曲播放地址模板 - 网易云官方外链格式
+        const SONG_PLAY_URL = 'https://music.163.com/song/media/outer/url?id=';
+        
+        // 歌曲数据 - 按歌单组织
+        let playlists = {
+            all: {
+                id: 'all',
+                name: '全部歌曲',
+                songs: [],
+                description: '所有已加载歌单的歌曲集合'
+            }
+        };
+        let currentPlaylistId = 'all'; // 默认显示全部歌曲
+        let currentSongIndex = -1;
+        let isShuffle = false;
+        let isRepeat = false;
+        let previousSongIndex = -1;
+        let autoLoadComplete = false;
+        
+        // DOM 元素
+        const audioPlayer = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const repeatBtn = document.getElementById('repeat-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const volumeBar = document.getElementById('volume-bar');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalTimeEl = document.getElementById('total-time');
+        const audioWave = document.getElementById('audio-wave');
+        const vinylContainer = document.getElementById('vinyl-container');
+        const currentSongTitle = document.getElementById('current-song-title');
+        const currentSongArtist = document.getElementById('current-song-artist');
+        const currentPlaylistName = document.getElementById('current-playlist-name');
+        const playlistTabs = document.getElementById('playlist-tabs');
+        const playlistsContainer = document.getElementById('playlists-container');
+        const currentPlaylistDisplayTitle = document.getElementById('current-playlist-display-title');
+        const currentPlaylistDisplayCount = document.getElementById('current-playlist-display-count');
+        const allSongsPlaylist = document.getElementById('all-songs-playlist');
+        const albumCover = document.getElementById('album-cover');
+        const themeToggle = document.getElementById('theme-toggle');
+        const playlistUrlInput = document.getElementById('playlist-url');
+        const extractBtn = document.getElementById('extract-btn');
+        const errorEl = document.getElementById('error');
+        const loadingEl = document.getElementById('loading');
+        const infoTitle = document.getElementById('info-title');
+        const infoArtist = document.getElementById('info-artist');
+        const infoAlbum = document.getElementById('info-album');
+        const infoDuration = document.getElementById('info-duration');
+        const infoPlaylist = document.getElementById('info-playlist');
+        const loadedPlaylistsEl = document.getElementById('loaded-playlists');
+        const loadingStatusEl = document.getElementById('loading-status');
+        const fetchErrorEl = document.getElementById('fetch-error');
+        const retryLoadBtn = document.getElementById('retry-load');
+        const errorDetailsEl = document.getElementById('error-details');
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+            
+            // 深色模式检测
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+            
+            // 事件监听
+            playBtn.addEventListener('click', togglePlayPause);
+            prevBtn.addEventListener('click', playPreviousSong);
+            nextBtn.addEventListener('click', playNextSong);
+            shuffleBtn.addEventListener('click', toggleShuffle);
+            repeatBtn.addEventListener('click', toggleRepeat);
+            volumeBar.addEventListener('input', adjustVolume);
+            progressBar.addEventListener('input', seekAudio);
+            audioPlayer.addEventListener('timeupdate', updateProgress);
+            audioPlayer.addEventListener('ended', handleAudioEnd);
+            themeToggle.addEventListener('click', toggleTheme);
+            extractBtn.addEventListener('click', extractSongs);
+            playlistUrlInput.addEventListener('keyup', (e) => e.key === 'Enter' && extractSongs());
+            retryLoadBtn.addEventListener('click', retryLoadPlaylists);
+            
+            // 初始化音量
+            audioPlayer.volume = volumeBar.value / 100;
+            
+            // 自动加载指定歌单
+            loadAutoPlaylists();
+        });
+        
+        /**
+         * 重试加载歌单
+         */
+        function retryLoadPlaylists() {
+            // 重置状态
+            playlists = {
+                all: {
+                    id: 'all',
+                    name: '全部歌曲',
+                    songs: [],
+                    description: '所有已加载歌单的歌曲集合'
+                }
+            };
+            currentPlaylistId = 'all';
+            currentSongIndex = -1;
+            autoLoadComplete = false;
+            fetchErrorEl.classList.add('hidden');
+            allSongsPlaylist.innerHTML = '<li class="p-4 text-center text-gray-500 dark:text-gray-400">正在重新加载推荐歌单...</li>';
+            playlistTabs.innerHTML = '<div class="playlist-tab whitespace-nowrap py-2 px-1 cursor-pointer font-medium playlist-tab-active" data-playlist-id="all">全部歌曲</div>';
+            
+            // 重新加载
+            loadAutoPlaylists();
+        }
+        
+        /**
+         * 自动加载指定的歌单
+         */
+        async function loadAutoPlaylists() {
+            let loadedCount = 0;
+            let allFailed = true;
+            const errorMessages = [];
+            
+            // 逐个加载歌单，每个歌单最多重试2次
+            for (const playlistId of AUTO_LOAD_PLAYLIST_IDS) {
+                for (let attempt = 1; attempt <= 2; attempt++) {
+                    try {
+                        loadingStatusEl.textContent = `${loadedCount}/${AUTO_LOAD_PLAYLIST_IDS.length}`;
+                        console.log(`正在加载歌单 ${playlistId} (第${attempt}次尝试)`);
+                        
+                        // 先获取歌单详情（包括名称）
+                        const playlistDetail = await fetchPlaylistDetail(playlistId);
+                        // 再获取歌曲列表
+                        const playlistData = await fetchPlaylistData(playlistId);
+                        
+                        if (playlistData && Array.isArray(playlistData) && playlistData.length > 0) {
+                            await addPlaylist(playlistData, playlistId, playlistDetail);
+                            loadedCount++;
+                            allFailed = false;
+                            break; // 加载成功则跳出重试循环
+                        } else {
+                            throw new Error('返回数据为空或格式不正确');
+                        }
+                    } catch (err) {
+                        console.error(`加载歌单 ${playlistId} 失败 (第${attempt}次尝试):`, err);
+                        if (attempt === 2) { // 最后一次尝试失败才记录错误
+                            errorMessages.push(`歌单 ${playlistId}: ${err.message}`);
+                        }
+                    }
+                }
+            }
+            
+            // 更新最终状态
+            loadingStatusEl.textContent = `${loadedCount}/${AUTO_LOAD_PLAYLIST_IDS.length}`;
+            autoLoadComplete = true;
+            
+            // 处理加载结果
+            if (allFailed) {
+                fetchErrorEl.classList.remove('hidden');
+                errorDetailsEl.innerHTML = `错误详情: ${errorMessages.join('; ')}<br>您可以尝试：
+                    <button id="retry-load" class="text-red-600 dark:text-red-300 underline ml-1">重试</button>
+                    或手动输入歌单链接`;
+                currentSongTitle.textContent = "歌单加载失败";
+                currentSongArtist.textContent = "请尝试重试或手动提取";
+            } else if (playlists.all.songs.length > 0) {
+                currentSongTitle.textContent = "请选择歌曲播放";
+                currentSongArtist.textContent = "或点击播放按钮开始";
+            } else {
+                currentSongTitle.textContent = "没有可用歌曲";
+                currentSongArtist.textContent = "请尝试使用附加功能提取";
+            }
+            
+            updateLoadedPlaylistsUI();
+        }
+        
+        /**
+         * 获取歌单详情（包括名称）
+         */
+        async function fetchPlaylistDetail(playlistId) {
+            try {
+                const url = `${PLAYLIST_DETAIL_API}${playlistId}`;
+                console.log(`请求歌单详情API: ${url}`);
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000); // 15秒超时
+                
+                const response = await fetch(url, { 
+                    signal: controller.signal,
+                    headers: {
+                        'Accept': 'application/json',
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+                    }
+                });
+                
+                clearTimeout(timeoutId);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP错误: ${response.status} (${response.statusText})`);
+                }
+                
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('获取歌单详情失败:', error);
+                // 即使获取详情失败也不中断流程，后面会使用默认名称
+                return null;
+            }
+        }
+        
+        /**
+         * 获取歌单歌曲数据
+         */
+        async function fetchPlaylistData(playlistId) {
+            try {
+                const url = `${METING_API}${playlistId}`;
+                console.log(`请求歌单歌曲API: ${url}`);
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000); // 15秒超时
+                
+                const response = await fetch(url, { 
+                    signal: controller.signal,
+                    headers: {
+                        'Accept': 'application/json',
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+                    }
+                });
+                
+                clearTimeout(timeoutId);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP错误: ${response.status} (${response.statusText})`);
+                }
+                
+                const data = await response.json();
+                
+                if (!Array.isArray(data) || data.length === 0) {
+                    throw new Error('返回数据不是有效的歌曲数组');
+                }
+                
+                return data;
+            } catch (error) {
+                console.error('获取歌单歌曲失败:', error);
+                if (error.name === 'AbortError') {
+                    throw new Error('请求超时（超过15秒）');
+                } else if (error.message.includes('Failed to fetch')) {
+                    throw new Error('网络连接失败');
+                } else {
+                    throw error;
+                }
+            }
+        }
+        // 生成随机的服务器哈希（模拟网易云不同服务器的兼容性）
+        function getRandomServerHash() {
+            // 收集常见的网易云图片服务器哈希前缀，随机选择一个提高兼容性
+            const commonHashes = [
+                '6y-UleORITEDbvrOLV0Q8A==',
+                'DljuiG_XJJHoDYce-QZOmA==',
+                'QCdGqIuLzn3jzeho7--RXg==',
+                'a1ZodRfW4gUfafH08fLg==',
+                'b2JhaWxSZXF1ZXN0QmxhY2s='
+            ];
+            return commonHashes[Math.floor(Math.random() * commonHashes.length)];
+        }
+        async function getRealCoverUrl(thirdPartyUrl) {
+            // 最多尝试2次获取真实URL
+            for (let attempt = 1; attempt <= 2; attempt++) {
+                try {
+                    // 使用GET方法更可靠，部分服务器对HEAD支持不佳
+                    const response = await fetch(thirdPartyUrl, {
+                        method: 'GET',
+                        redirect: 'follow',
+                        timeout: 5000,
+                        // 只获取响应头，不下载 body
+                        headers: { 'Range': 'bytes=0-1' }
+                    });
+
+                    const realUrl = response.url;
+
+                    // 验证是否已重定向到实际图片URL（非第三方接口）
+                    if (realUrl.includes('api.injahow.cn/meting/')) {
+                        throw new Error('未成功重定向到实际图片URL');
+                    }
+
+                    // 调整为高清尺寸（512x512）
+                    if (realUrl.includes('?param=')) {
+                        return realUrl.replace(/param=(\d+)y(\d+)/, 'param=512y512');
+                    } else {
+                        const separator = realUrl.includes('?') ? '&' : '?';
+                        return `${realUrl}${separator}param=512y512`;
+                    }
+                } catch (error) {
+                    console.error(`第${attempt}次获取实际图片URL失败:`, error);
+                    // 如果是最后一次尝试，使用备用方案
+                    if (attempt === 2) {
+                        // 从第三方URL中提取图片ID作为备用方案
+                        const picIdMatch = thirdPartyUrl.match(/id=(\d+)/);
+                        const picId = picIdMatch ? picIdMatch[1] : '';
+
+                        // 生成网易云图片服务器的直接URL（最可靠的备用方案）
+                        if (picId) {
+                            return `https://p2.music.126.net/${getRandomServerHash()}/${picId}.jpg?param=512y512`;
+                        }
+
+                        // 终极备用：使用默认图片
+                        return `https://p2.music.126.net/${getRandomServerHash()}/5639395138885805.jpg?param=512y512`;
+                    }
+                }
+            }
+        }
+        /**
+         * 添加新的歌单
+         */
+        async function addPlaylist(songsData, playlistId, playlistDetail) {
+            // 从歌单详情中提取名称，如果没有则使用默认名称
+            let playlistName = `未知歌单(${playlistId})`;
+            let playlistDescription = '';
+            
+            // 尝试从详情数据中获取名称
+            if (playlistDetail && typeof playlistDetail === 'object') {
+                if (playlistDetail.name) {
+                    playlistName = playlistDetail.name;
+                } 
+                // 不同API可能有不同的数据结构，尝试多种可能的字段
+                else if (playlistDetail.title) {
+                    playlistName = playlistDetail.title;
+                }
+                
+                // 获取歌单描述
+                if (playlistDetail.description) {
+                    playlistDescription = playlistDetail.description;
+                }
+            }
+            
+            // 如果从详情获取失败，尝试从歌曲数据中提取
+            if (playlistName.includes('未知歌单') && songsData.length > 0) {
+                const firstSong = songsData[0] || {};
+                if (firstSong.name) {
+                    playlistName = firstSong.name;
+                }
+            }
+            
+            // 创建新歌单
+            playlists[playlistId] = {
+                id: playlistId,
+                name: playlistName,
+                description: playlistDescription,
+                songs: []
+            };
+            
+            // 转换歌曲数据格式
+            // 在添加歌曲时使用新的封面处理逻辑（修改addPlaylist函数中的歌曲转换部分）
+            const newSongs = await Promise.all(songsData.map(async (song) => {
+                // 其他字段处理保持不变
+                const songIdMatch = song.url && song.url.match(/id=(\d+)/);
+                const songId = songIdMatch && songIdMatch[1] ? songIdMatch[1] : '';
+
+                let duration = '00:00';
+                if (song.dt) {
+                    duration = formatDuration(song.dt);
+                } else if (song.url) {
+                    duration = '--:--';
+                }
+
+                // 关键修改：使用第三方接口URL获取实际图片URL
+                let coverUrl = song.pic || 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg';
+                // 如果是第三方接口URL，获取实际重定向地址
+                if (coverUrl.includes('api.injahow.cn/meting/')) {
+                    coverUrl = await getRealCoverUrl(coverUrl);
+                } else {
+                    // 非第三方URL直接调整尺寸
+                    if (coverUrl.includes('?param=')) {
+                        coverUrl = coverUrl.replace(/param=(\d+)y(\d+)/, 'param=512y512');
+                    } else {
+                        const separator = coverUrl.includes('?') ? '&' : '?';
+                        coverUrl += `${separator}param=512y512`;
+                    }
+                }
+
+                return {
+                    id: songId,
+                    title: song.name || '未知歌曲',
+                    artist: song.artist || '未知歌手',
+                    album: song.album || '未知专辑',
+                    coverUrl: coverUrl,  // 使用处理后的实际封面URL
+                    src: songId ? `${SONG_PLAY_URL}${songId}` : '',
+                    duration: duration,
+                    playlistName: playlistName,
+                    playlistId: playlistId
+                };
+            }));
+            
+            // 添加到歌单和全部歌曲列表（去重）
+            newSongs.forEach(newSong => {
+                // 添加到当前歌单
+                playlists[playlistId].songs.push(newSong);
+                
+                // 添加到全部歌曲列表（去重）
+                if (newSong.id && !playlists.all.songs.some(s => s.id === newSong.id)) {
+                    playlists.all.songs.push(newSong);
+                }
+            });
+            
+            // 创建歌单标签和视图
+            createPlaylistTab(playlistId, playlistName);
+            createPlaylistView(playlistId);
+            
+            // 更新所有歌单视图
+            updateAllPlaylistViews();
+        }
+        
+        /**
+         * 创建歌单标签
+         */
+        function createPlaylistTab(playlistId, playlistName) {
+            const tab = document.createElement('div');
+            tab.className = 'playlist-tab whitespace-nowrap py-2 px-1 cursor-pointer font-medium';
+            tab.dataset.playlistId = playlistId;
+            tab.textContent = playlistName;
+            
+            tab.addEventListener('click', () => switchPlaylist(playlistId));
+            playlistTabs.appendChild(tab);
+        }
+        
+        /**
+         * 创建歌单视图
+         */
+        function createPlaylistView(playlistId) {
+            const playlistView = document.createElement('ul');
+            playlistView.id = `playlist-${playlistId}`;
+            playlistView.className = 'space-y-2 playlist-view hidden';
+            playlistsContainer.appendChild(playlistView);
+        }
+        
+        /**
+         * 切换歌单
+         */
+        function switchPlaylist(playlistId) {
+            if (!playlists[playlistId]) return;
+            
+            // 更新标签状态
+            document.querySelectorAll('.playlist-tab').forEach(tab => {
+                tab.classList.remove('playlist-tab-active');
+            });
+            document.querySelector(`.playlist-tab[data-playlist-id="${playlistId}"]`).classList.add('playlist-tab-active');
+            
+            // 更新视图状态
+            document.querySelectorAll('.playlist-view').forEach(view => {
+                view.classList.add('hidden');
+                view.classList.remove('active');
+            });
+            const activeView = document.getElementById(`playlist-${playlistId}`) || allSongsPlaylist;
+            activeView.classList.remove('hidden');
+            activeView.classList.add('active');
+            
+            // 更新标题和计数
+            currentPlaylistId = playlistId;
+            currentPlaylistDisplayTitle.textContent = playlists[playlistId].name;
+            currentPlaylistDisplayCount.textContent = `(${playlists[playlistId].songs.length})`;
+            
+            // 如果当前播放的歌曲不在这个歌单，重置当前索引
+            if (currentSongIndex !== -1) {
+                const currentSong = playlists.all.songs[currentSongIndex];
+                const songInPlaylist = playlists[playlistId].songs.find(s => s.id === currentSong.id);
+                if (!songInPlaylist) {
+                    // 不重置播放状态，但清除列表高亮
+                    updateAllPlaylistViews();
+                }
+            }
+        }
+        
+        /**
+         * 更新所有歌单视图
+         */
+        function updateAllPlaylistViews() {
+            // 更新每个歌单视图
+            Object.keys(playlists).forEach(playlistId => {
+                updatePlaylistView(playlistId);
+            });
+            
+            // 更新当前歌单显示计数
+            currentPlaylistDisplayCount.textContent = `(${playlists[currentPlaylistId].songs.length})`;
+        }
+        
+        /**
+         * 更新单个歌单视图
+         */
+        function updatePlaylistView(playlistId) {
+            const playlist = playlists[playlistId];
+            const playlistView = document.getElementById(`playlist-${playlistId}`) || allSongsPlaylist;
+            
+            if (playlist.songs.length === 0) {
+                playlistView.innerHTML = `
+                    <li class="p-4 text-center text-gray-500 dark:text-gray-400">
+                        没有歌曲
+                    </li>
+                `;
+                return;
+            }
+            
+            playlistView.innerHTML = '';
+            
+            playlist.songs.forEach((song, index) => {
+                // 检查这首歌是否是当前播放的歌曲
+                const isCurrent = currentSongIndex !== -1 && 
+                                 playlists.all.songs[currentSongIndex] && 
+                                 playlists.all.songs[currentSongIndex].id === song.id;
+                
+                const li = document.createElement('li');
+                li.className = `p-2 rounded-lg hover:bg-white/10 transition-colors ${isCurrent ? 'bg-secondary/20' : ''}`;
+                li.innerHTML = `
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between mb-1">
+                            <div class="flex items-center">
+                                <button class="w-6 h-6 mr-2 text-secondary hover:text-secondary/80 transition-colors playlist-play-btn" 
+                                        data-playlist-id="${playlistId}" data-index="${index}">
+                                    <i class="fa ${isCurrent ? 'fa-pause' : 'fa-play'}"></i>
+                                </button>
+                                <div>
+                                    <p class="font-medium text-sm truncate max-w-[200px]">${song.title}</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">${song.artist}</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">${song.duration}</span>
+                        </div>
+                    </div>
+                `;
+                playlistView.appendChild(li);
+                
+                li.querySelector('.playlist-play-btn').addEventListener('click', function() {
+                    const plId = this.getAttribute('data-playlist-id');
+                    const idx = parseInt(this.getAttribute('data-index'));
+                    playSongFromPlaylist(plId, idx);
+                });
+            });
+        }
+        
+        /**
+         * 从指定歌单播放歌曲
+         */
+        function playSongFromPlaylist(playlistId, index) {
+            if (!playlists[playlistId] || index < 0 || index >= playlists[playlistId].songs.length) return;
+            
+            // 获取歌曲在全部歌曲列表中的索引
+            const song = playlists[playlistId].songs[index];
+            const allSongsIndex = playlists.all.songs.findIndex(s => s.id === song.id);
+            
+            if (allSongsIndex !== -1) {
+                // 切换到该歌曲所在的歌单（保持上下文）
+                switchPlaylist(playlistId);
+                // 播放歌曲
+                playSong(allSongsIndex);
+            }
+        }
+        
+        /**
+         * 更新已加载歌单UI
+         */
+        function updateLoadedPlaylistsUI() {
+            const playlistIds = Object.keys(playlists).filter(id => id !== 'all');
+            
+            if (playlistIds.length === 0) {
+                loadedPlaylistsEl.innerHTML = '<p>未加载任何歌单</p>';
+                return;
+            }
+            
+            let html = '';
+            playlistIds.forEach(playlistId => {
+                const playlist = playlists[playlistId];
+                // 截断过长的描述
+                let description = playlist.description || '无描述';
+                if (description.length > 60) {
+                    description = description.substring(0, 60) + '...';
+                }
+                
+                html += `
+                    <div class="p-3 bg-white/5 dark:bg-dark-100/30 rounded hover:bg-white/10 dark:hover:bg-dark-100/50 cursor-pointer transition-colors"
+                         onclick="switchPlaylist('${playlistId}')">
+                        <p class="font-medium">${playlist.name}</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">${playlist.songs.length} 首歌曲</p>
+                        ${description ? `<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">${description}</p>` : ''}
+                    </div>
+                `;
+            });
+            
+            loadedPlaylistsEl.innerHTML = html;
+        }
+        
+        /**
+         * 提取歌单歌曲（附加功能）
+         */
+        async function extractSongs() {
+            const url = playlistUrlInput.value.trim();
+            resetExtractUI();
+            
+            if (!url) {
+                showError('请输入网易云歌单外链');
+                return;
+            }
+            
+            const playlistId = extractPlaylistId(url);
+            if (!playlistId) {
+                showError('无效的歌单链接，请检查格式（应为类似https://music.163.com/playlist?id=123456的链接）');
+                return;
+            }
+            
+            // 检查是否已加载该歌单
+            if (playlists[playlistId]) {
+                showError(`该歌单已加载，共 ${playlists[playlistId].songs.length} 首歌曲`, 'green-400');
+                switchPlaylist(playlistId);
+                return;
+            }
+            
+            try {
+                showLoading();
+                
+                // 先获取歌单详情
+                const playlistDetail = await fetchPlaylistDetail(playlistId);
+                // 再获取歌曲列表
+                const playlistData = await fetchPlaylistData(playlistId);
+                
+                if (playlistData && playlistData.length > 0) {
+                    await addPlaylist(playlistData, playlistId, playlistDetail);
+                    const playlistName = playlists[playlistId].name;
+                    showError(`成功添加歌单《${playlistName}》: 共 ${playlistData.length} 首歌曲`, 'green-400');
+                    // 切换到新添加的歌单
+                    switchPlaylist(playlistId);
+                    // 自动滚动到播放列表
+                    playlistsContainer.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showError('提取到的歌单为空');
+                }
+            } catch (err) {
+                showError(`提取失败: ${err.message || '请尝试更换网络或稍后重试'}`);
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        /**
+         * 提取歌单ID
+         */
+        function extractPlaylistId(url) {
+            // 匹配多种格式的歌单链接
+            const idReg = /playlist\/id=(\d+)/;      // 匹配 /playlist/id=123 格式
+            const queryReg = /[?&]id=(\d+)/;       // 匹配 ?id=123 或 &id=123 格式
+            const pathReg = /playlist\/(\d+)/;      // 匹配 /playlist/123 格式
+            
+            const idMatch = url.match(idReg);
+            if (idMatch && idMatch[1]) return idMatch[1];
+            
+            const queryMatch = url.match(queryReg);
+            if (queryMatch && queryMatch[1]) return queryMatch[1];
+            
+            const pathMatch = url.match(pathReg);
+            if (pathMatch && pathMatch[1]) return pathMatch[1];
+            
+            return null;
+        }
+        
+        /**
+         * 播放指定歌曲（全部歌曲列表中的索引）
+         */
+        function playSong(index) {
+            if (index < 0 || index >= playlists.all.songs.length) return;
+            
+            previousSongIndex = currentSongIndex;
+            currentSongIndex = index;
+            
+            const song = playlists.all.songs[currentSongIndex];
+            currentSongTitle.textContent = song.title;
+            currentSongArtist.textContent = song.artist;
+            currentPlaylistName.textContent = `来自: ${song.playlistName}`;
+            albumCover.src = song.coverUrl;
+            audioPlayer.src = song.src;
+            
+            // 更新歌曲信息
+            infoTitle.textContent = song.title;
+            infoArtist.textContent = song.artist;
+            infoAlbum.textContent = song.album;
+            infoDuration.textContent = song.duration;
+            infoPlaylist.textContent = song.playlistName;
+            
+            // 播放并处理可能的错误
+            audioPlayer.play().then(() => {
+                playBtn.innerHTML = '<i class="fa fa-pause text-xl"></i>';
+                audioWave.style.display = 'flex';
+                vinylContainer.querySelector('div').classList.add('vinyl-rotate');
+            }).catch(err => {
+                console.error('播放失败:', err);
+                if (err.name === 'NotAllowedError') {
+                    showError('播放失败：浏览器阻止了自动播放，请手动点击播放按钮');
+                } else if (err.name === 'NotFoundError') {
+                    showError('播放失败：歌曲资源不存在');
+                } else {
+                    showError('播放失败，请尝试其他歌曲');
+                }
+            });
+            
+            // 更新所有歌单视图的高亮状态
+            updateAllPlaylistViews();
+        }
+        
+        /**
+         * 播放器核心功能
+         */
+        function togglePlayPause() {
+            if (playlists.all.songs.length === 0) return;
+            
+            if (currentSongIndex === -1) {
+                // 如果没有选中歌曲，播放当前歌单的第一首
+                playSongFromPlaylist(currentPlaylistId, 0);
+                return;
+            }
+            
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                playBtn.innerHTML = '<i class="fa fa-pause text-xl"></i>';
+                audioWave.style.display = 'flex';
+                vinylContainer.querySelector('div').classList.add('vinyl-rotate');
+            } else {
+                audioPlayer.pause();
+                playBtn.innerHTML = '<i class="fa fa-play text-xl"></i>';
+                audioWave.style.display = 'none';
+                vinylContainer.querySelector('div').classList.remove('vinyl-rotate');
+            }
+        }
+        
+        /**
+         * 播放上一首
+         */
+        function playPreviousSong() {
+            if (playlists.all.songs.length === 0 || currentSongIndex === -1) return;
+            
+            if (isShuffle) {
+                // 随机播放时，避免连续播放同一首
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * playlists.all.songs.length);
+                } while (newIndex === currentSongIndex && playlists.all.songs.length > 1);
+                playSong(newIndex);
+            } else {
+                // 顺序播放
+                const currentSong = playlists.all.songs[currentSongIndex];
+                const currentPlId = currentSong.playlistId;
+                
+                // 在当前歌单中查找上一首
+                const currentPlIndex = playlists[currentPlId].songs.findIndex(s => s.id === currentSong.id);
+                let newPlIndex = currentPlIndex - 1;
+                
+                if (newPlIndex < 0) {
+                    // 如果是第一首，循环到当前歌单的最后一首
+                    newPlIndex = playlists[currentPlId].songs.length - 1;
+                }
+                
+                playSongFromPlaylist(currentPlId, newPlIndex);
+            }
+        }
+        
+        /**
+         * 播放下一首
+         */
+        function playNextSong() {
+            if (playlists.all.songs.length === 0 || currentSongIndex === -1) return;
+            
+            if (isShuffle) {
+                // 随机播放时，避免连续播放同一首
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * playlists.all.songs.length);
+                } while (newIndex === currentSongIndex && playlists.all.songs.length > 1);
+                playSong(newIndex);
+            } else {
+                // 顺序播放
+                const currentSong = playlists.all.songs[currentSongIndex];
+                const currentPlId = currentSong.playlistId;
+                
+                // 在当前歌单中查找下一首
+                const currentPlIndex = playlists[currentPlId].songs.findIndex(s => s.id === currentSong.id);
+                let newPlIndex = currentPlIndex + 1;
+                
+                if (newPlIndex >= playlists[currentPlId].songs.length) {
+                    // 如果是最后一首，循环到当前歌单的第一首
+                    newPlIndex = 0;
+                }
+                
+                playSongFromPlaylist(currentPlId, newPlIndex);
+            }
+        }
+        
+        /**
+         * 处理音频结束事件
+         */
+        function handleAudioEnd() {
+            if (isRepeat) {
+                // 单曲循环
+                audioPlayer.currentTime = 0;
+                audioPlayer.play();
+            } else {
+                // 播放下一首
+                playNextSong();
+            }
+        }
+        
+        /**
+         * 切换随机播放
+         */
+        function toggleShuffle() {
+            isShuffle = !isShuffle;
+            shuffleBtn.style.backgroundColor = isShuffle ? 'rgba(244, 114, 182, 0.3)' : 'rgba(255, 255, 255, 0.2)';
+        }
+        
+        /**
+         * 切换循环播放
+         */
+        function toggleRepeat() {
+            isRepeat = !isRepeat;
+            repeatBtn.style.backgroundColor = isRepeat ? 'rgba(244, 114, 182, 0.3)' : 'rgba(255, 255, 255, 0.2)';
+        }
+        
+        /**
+         * 调整音量
+         */
+        function adjustVolume() {
+            audioPlayer.volume = volumeBar.value / 100;
+        }
+        
+        /**
+         * 更新进度条
+         */
+        function updateProgress() {
+            const { currentTime, duration } = audioPlayer;
+            
+            if (isNaN(duration)) return;
+            
+            // 更新进度条
+            const progress = (currentTime / duration) * 100;
+            progressBar.value = progress;
+            
+            // 更新时间显示
+            currentTimeEl.textContent = formatDuration(currentTime * 1000);
+            totalTimeEl.textContent = formatDuration(duration * 1000);
+        }
+        
+        /**
+         * 跳转到指定位置
+         */
+        function seekAudio() {
+            const { duration } = audioPlayer;
+            if (isNaN(duration)) return;
+            
+            const seekTime = (progressBar.value / 100) * duration;
+            audioPlayer.currentTime = seekTime;
+        }
+        
+        /**
+         * 格式化时长（毫秒转分:秒）
+         */
+        function formatDuration(ms) {
+            if (!ms || ms <= 0) return '00:00';
+            
+            const totalSeconds = Math.floor(ms / 1000);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            
+            return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        /**
+         * 切换主题
+         */
+        function toggleTheme() {
+            var root = document.documentElement;
+            var next = root.classList.contains('dark') ? 'light' : 'dark';
+            root.classList.toggle('dark', next === 'dark');
+            root.dataset.theme = next;
+            try {
+                localStorage.setItem('rabbit-theme', next);
+                localStorage.theme = next;
+            } catch (error) { /* ignore */ }
+        }
+        
+        /**
+         * 显示错误信息
+         */
+        function showError(message, color = 'red-400') {
+            errorEl.textContent = message;
+            errorEl.className = `error text-${color} mt-2 text-sm`;
+            errorEl.classList.remove('hidden');
+        }
+        
+        /**
+         * 重置提取UI状态
+         */
+        function resetExtractUI() {
+            errorEl.textContent = '';
+            errorEl.classList.add('hidden');
+        }
+        
+        /**
+         * 显示加载状态
+         */
+        function showLoading() {
+            loadingEl.classList.remove('hidden');
+            extractBtn.disabled = true;
+            extractBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>提取中...';
+        }
+        
+        /**
+         * 隐藏加载状态
+         */
+        function hideLoading() {
+            loadingEl.classList.add('hidden');
+            extractBtn.disabled = false;
+            extractBtn.innerHTML = '<i class="fa fa-download mr-2"></i>提取歌单';
+        }
+    </script>
+
 </body>
 </html>
